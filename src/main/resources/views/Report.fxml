@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.grehasvillamanagement.controller.ReportController"
+            prefWidth="1000.0"
+            prefHeight="700.0"
+            style="-fx-background-color: #F3F6FB;">
+
+    <children>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    AnchorPane.topAnchor="0"
+                    AnchorPane.bottomAnchor="0"
+                    AnchorPane.leftAnchor="0"
+                    AnchorPane.rightAnchor="0"
+                    style="-fx-background-color: transparent;">
+
+            <content>
+
+                <VBox spacing="22"
+                      style="-fx-background-color: #F3F6FB;">
+
+                    <padding>
+                        <Insets top="25" right="25" bottom="30" left="25"/>
+                    </padding>
+
+                    <!-- PAGE HEADER -->
+
+                    <VBox spacing="8">
+
+                        <Label text="Reports"
+                               style="-fx-text-fill: #1E3A5F;
+                                      -fx-font-size: 30px;
+                                      -fx-font-weight: bold;"/>
+
+                        <Label text="View and manage villa management reports."
+                               style="-fx-text-fill: #7B8794;
+                                      -fx-font-size: 14px;"/>
+
+                        <Button text="Refresh All Reports"
+                                onAction="#refreshReportSummary"
+                                maxWidth="180"
+                                style="-fx-background-color: #1E3A5F;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 7;
+                                       -fx-padding: 10 15 10 15;"/>
+
+                    </VBox>
+
+                    <!-- SUMMARY CARDS -->
+
+                    <GridPane hgap="15" vgap="15">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <!-- REVENUE -->
+
+                        <VBox spacing="10"
+                              GridPane.columnIndex="0"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 12;
+                                     -fx-padding: 20;">
+
+                            <Label text="TOTAL REVENUE"
+                                   style="-fx-text-fill: #7B8794;
+                                          -fx-font-size: 12px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label fx:id="lblTotalRevenue"
+                                   text="Rs. 0.00"
+                                   style="-fx-text-fill: #1E3A5F;
+                                          -fx-font-size: 23px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Revenue summary"
+                                   style="-fx-text-fill: #9AA5B1;
+                                          -fx-font-size: 12px;"/>
+
+                        </VBox>
+
+                        <!-- RESERVATIONS -->
+
+                        <VBox spacing="10"
+                              GridPane.columnIndex="1"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 12;
+                                     -fx-padding: 20;">
+
+                            <Label text="TOTAL RESERVATIONS"
+                                   style="-fx-text-fill: #7B8794;
+                                          -fx-font-size: 12px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label fx:id="lblTotalReservations"
+                                   text="0"
+                                   style="-fx-text-fill: #1E3A5F;
+                                          -fx-font-size: 23px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Reservation summary"
+                                   style="-fx-text-fill: #9AA5B1;
+                                          -fx-font-size: 12px;"/>
+
+                        </VBox>
+
+                        <!-- PAYMENTS -->
+
+                        <VBox spacing="10"
+                              GridPane.columnIndex="2"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 12;
+                                     -fx-padding: 20;">
+
+                            <Label text="TOTAL PAYMENTS"
+                                   style="-fx-text-fill: #7B8794;
+                                          -fx-font-size: 12px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label fx:id="lblTotalPayments"
+                                   text="Rs. 0.00"
+                                   style="-fx-text-fill: #1E3A5F;
+                                          -fx-font-size: 23px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Payment summary"
+                                   style="-fx-text-fill: #9AA5B1;
+                                          -fx-font-size: 12px;"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                    <!-- REPORT TABS -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 20;">
+
+                        <Label text="Available Reports"
+                               style="-fx-text-fill: #1E3A5F;
+                                      -fx-font-size: 21px;
+                                      -fx-font-weight: bold;"/>
+
+                        <TabPane tabClosingPolicy="UNAVAILABLE"
+                                 prefHeight="480"
+                                 style="-fx-background-color: white;">
+
+                            <tabs>
+
+                                <!-- 1. DAILY REVENUE -->
+
+                                <Tab text="Daily Revenue" closable="false">
+
+                                    <content>
+                                        <VBox spacing="15">
+
+                                            <padding>
+                                                <Insets top="18" right="12" bottom="12" left="12"/>
+                                            </padding>
+
+                                            <Label text="Daily Revenue Report"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 18px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                                                <Label text="Select Date:"
+                                                       style="-fx-text-fill: #1E3A5F;
+                                                              -fx-font-weight: bold;"/>
+
+                                                <DatePicker fx:id="dpRevenueDate"
+                                                            prefWidth="160"/>
+
+                                                <Button text="Load Report"
+                                                        onAction="#loadDailyRevenueReport"
+                                                        style="-fx-background-color: #1E3A5F;
+                                                               -fx-text-fill: white;
+                                                               -fx-background-radius: 6;"/>
+
+                                            </HBox>
+
+                                            <GridPane hgap="15">
+
+                                                <columnConstraints>
+                                                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                                </columnConstraints>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="0"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 15;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="DAILY REVENUE"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 12px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                    <Label fx:id="lblDailyRevenue"
+                                                           text="Rs. 0.00"
+                                                           style="-fx-text-fill: #1E3A5F;
+                                                                  -fx-font-size: 20px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="1"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 15;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="DAILY PAYMENTS"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 12px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                    <Label fx:id="lblDailyPayments"
+                                                           text="Rs. 0.00"
+                                                           style="-fx-text-fill: #1E3A5F;
+                                                                  -fx-font-size: 20px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                            </GridPane>
+
+                                            <Label text="Bill Details"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 15px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <TableView fx:id="tblDailyBills"
+                                                       prefHeight="400.0"/>
+
+                                        </VBox>
+                                    </content>
+
+                                </Tab>
+
+                                <!-- 2. RESERVATION REPORT -->
+
+                                <Tab text="Reservations" closable="false">
+
+                                    <content>
+                                        <VBox spacing="15">
+
+                                            <padding>
+                                                <Insets top="18" right="12" bottom="12" left="12"/>
+                                            </padding>
+
+                                            <Label text="Reservation Report"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 18px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                                                <Label text="Reservation Status:"
+                                                       style="-fx-text-fill: #1E3A5F;
+                                                              -fx-font-weight: bold;"/>
+
+                                                <ComboBox fx:id="cmbReservationStatus"
+                                                          prefWidth="180"/>
+
+                                                <Button text="Refresh"
+                                                        onAction="#loadReservationReport"
+                                                        style="-fx-background-color: #1E3A5F;
+                                                               -fx-text-fill: white;
+                                                               -fx-background-radius: 6;"/>
+
+                                            </HBox>
+
+                                            <TableView fx:id="tblReservations"
+                                                       prefHeight="350"
+                                                       VBox.vgrow="ALWAYS"/>
+
+                                        </VBox>
+                                    </content>
+
+                                </Tab>
+
+                                <!-- 3. ROOM OCCUPANCY -->
+
+                                <Tab text="Room Occupancy" closable="false">
+
+                                    <content>
+                                        <VBox spacing="15">
+
+                                            <padding>
+                                                <Insets top="18" right="12" bottom="12" left="12"/>
+                                            </padding>
+
+                                            <Label text="Room Occupancy Report"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 18px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <GridPane hgap="12" vgap="12">
+
+                                                <columnConstraints>
+                                                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                                                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                                                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                                                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                                                </columnConstraints>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="0"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 12;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="TOTAL ROOMS"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 11px;"/>
+
+                                                    <Label fx:id="lblTotalRooms"
+                                                           text="0"
+                                                           style="-fx-text-fill: #1E3A5F;
+                                                                  -fx-font-size: 21px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="1"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 12;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="OCCUPIED"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 11px;"/>
+
+                                                    <Label fx:id="lblOccupiedRooms"
+                                                           text="0"
+                                                           style="-fx-text-fill: #B77B20;
+                                                                  -fx-font-size: 21px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="2"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 12;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="AVAILABLE"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 11px;"/>
+
+                                                    <Label fx:id="lblAvailableRooms"
+                                                           text="0"
+                                                           style="-fx-text-fill: #16865C;
+                                                                  -fx-font-size: 21px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                                <VBox spacing="8"
+                                                      GridPane.columnIndex="3"
+                                                      style="-fx-background-color: #F3F6FB;
+                                                             -fx-padding: 12;
+                                                             -fx-background-radius: 8;">
+
+                                                    <Label text="OCCUPANCY"
+                                                           style="-fx-text-fill: #7B8794;
+                                                                  -fx-font-size: 11px;"/>
+
+                                                    <Label fx:id="lblOccupancyPercentage"
+                                                           text="0%"
+                                                           style="-fx-text-fill: #1E3A5F;
+                                                                  -fx-font-size: 21px;
+                                                                  -fx-font-weight: bold;"/>
+
+                                                </VBox>
+
+                                            </GridPane>
+
+                                            <Button text="Refresh Occupancy"
+                                                    onAction="#loadRoomOccupancyReport"
+                                                    maxWidth="180"
+                                                    style="-fx-background-color: #1E3A5F;
+                                                           -fx-text-fill: white;
+                                                           -fx-background-radius: 6;"/>
+
+                                            <Label text="Room Details"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <TableView fx:id="tblRooms"
+                                                       prefHeight="240"
+                                                       VBox.vgrow="ALWAYS"/>
+
+                                        </VBox>
+                                    </content>
+
+                                </Tab>
+
+                                <!-- 4. PAYMENT REPORT -->
+
+                                <Tab text="Payments" closable="false">
+
+                                    <content>
+                                        <VBox spacing="15">
+
+                                            <padding>
+                                                <Insets top="18" right="12" bottom="12" left="12"/>
+                                            </padding>
+
+                                            <Label text="Payment Report"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 18px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <Button text="Refresh Payments"
+                                                    onAction="#loadPaymentReport"
+                                                    maxWidth="180"
+                                                    style="-fx-background-color: #1E3A5F;
+                                                           -fx-text-fill: white;
+                                                           -fx-background-radius: 6;"/>
+
+                                            <TableView fx:id="tblPayments"
+                                                       prefHeight="350"
+                                                       VBox.vgrow="ALWAYS"/>
+
+                                        </VBox>
+                                    </content>
+
+                                </Tab>
+
+                                <!-- 5. INVENTORY REPORT -->
+
+                                <Tab text="Inventory" closable="false">
+
+                                    <content>
+                                        <VBox spacing="15">
+
+                                            <padding>
+                                                <Insets top="18" right="12" bottom="12" left="12"/>
+                                            </padding>
+
+                                            <Label text="Inventory Report"
+                                                   style="-fx-text-fill: #1E3A5F;
+                                                          -fx-font-size: 18px;
+                                                          -fx-font-weight: bold;"/>
+
+                                            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                                                <Label text="Stock Status:"
+                                                       style="-fx-text-fill: #1E3A5F;
+                                                              -fx-font-weight: bold;"/>
+
+                                                <ComboBox fx:id="cmbInventoryStatus"
+                                                          prefWidth="180"/>
+
+                                                <Button text="Refresh Stock"
+                                                        onAction="#loadInventoryReport"
+                                                        style="-fx-background-color: #1E3A5F;
+                                                               -fx-text-fill: white;
+                                                               -fx-background-radius: 6;"/>
+
+                                            </HBox>
+
+                                            <TableView fx:id="tblInventory"
+                                                       prefHeight="350"
+                                                       VBox.vgrow="ALWAYS"/>
+
+                                        </VBox>
+                                    </content>
+
+                                </Tab>
+
+                            </tabs>
+
+                        </TabPane>
+
+                    </VBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </children>
+
+</AnchorPane>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: #F2F5FA;" stylesheets="@cssFile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.RoomController">
+
+    <children>
+
+        <VBox spacing="18.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="20.0">
+
+            <!-- Page Heading -->
+            <VBox spacing="5.0">
+
+                <Label styleClass="page-title" text="Room Management" />
+
+                <Label styleClass="page-subtitle" text="Manage villa rooms, categories and room availability" />
+
+            </VBox>
+
+            <!-- Room Details Card -->
+            <VBox spacing="15.0" styleClass="card">
+
+                <Label styleClass="section-title" text="Room Details" />
+
+                <GridPane hgap="20.0" vgap="12.0">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+
+                    <!-- Room Number -->
+                    <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                        <Label styleClass="field-label" text="Room Number" />
+
+                        <TextField fx:id="txtRoomNumber" promptText="Enter room number" styleClass="input-field" />
+
+                    </VBox>
+
+                    <!-- Room Category -->
+                    <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                        <Label styleClass="field-label" text="Room Category" />
+
+                        <ChoiceBox fx:id="cmbCategory" prefWidth="400.0" styleClass="input-field" />
+
+                    </VBox>
+
+                    <!-- Base Rate -->
+                    <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+                        <Label styleClass="field-label" text="Base Rate (LKR)" />
+
+                        <TextField fx:id="txtBaseRate" editable="false" promptText="Room base rate" styleClass="input-field" />
+
+                    </VBox>
+
+                    <!-- Room Status -->
+                    <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+                        <Label styleClass="field-label" text="Room Status" />
+
+                        <ChoiceBox fx:id="cmbStatus" prefWidth="400.0" styleClass="input-field" />
+
+                    </VBox>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+
+                <!-- Action Buttons -->
+                <HBox spacing="12.0">
+
+                    <Button onAction="#btnSaveOnAction" styleClass="success-button" text="Save Room" />
+
+                    <Button onAction="#btnUpdateOnAction" styleClass="primary-button" text="Update" />
+
+                    <Button onAction="#btnDeleteOnAction" styleClass="danger-button" text="Delete" />
+
+                    <Button onAction="#btnClearOnAction" styleClass="secondary-button" text="Clear" />
+
+                </HBox>
+
+            </VBox>
+
+            <!-- Room Catalog Card -->
+            <VBox spacing="12.0" styleClass="card" VBox.vgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+
+                    <Label styleClass="section-title" text="Room Catalog" HBox.hgrow="ALWAYS" />
+
+                    <TextField fx:id="txtSearch" prefWidth="250.0" promptText="Search room number..." styleClass="input-field" />
+
+                    <Button onAction="#btnSearchOnAction" styleClass="gold-button" text="Search" />
+
+                </HBox>
+
+                <!-- Room Table -->
+                <TableView fx:id="tblRooms" VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="colRoomId" prefWidth="80.0" text="Room ID" />
+
+                        <TableColumn fx:id="colRoomNumber" prefWidth="219.1999740600586" text="Room Number" />
+
+                        <TableColumn fx:id="colCategory" prefWidth="156.00006103515625" text="Category" />
+
+                        <TableColumn fx:id="colBaseRate" prefWidth="283.9999694824219" text="Base Rate (LKR)" />
+
+                        <TableColumn fx:id="colStatus" prefWidth="177.60003662109375" text="Status" />
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

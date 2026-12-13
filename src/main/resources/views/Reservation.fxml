@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" stylesheets="@cssFile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.ReservationController">
+
+    <children>
+
+        <VBox spacing="15" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+
+            <!-- PAGE TITLE -->
+
+            <Label styleClass="page-title" text="Reservation Management" />
+
+
+            <!-- RESERVATION FORM -->
+
+            <VBox spacing="12" styleClass="card">
+
+                <Label styleClass="section-title" text="Reservation Details" />
+
+
+                <GridPane hgap="15" vgap="15">
+
+                    <!-- CUSTOMER -->
+
+                    <Label styleClass="field-label" text="Customer:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                    <ChoiceBox fx:id="cmbCustomer" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+
+                    <!-- ROOM -->
+
+                    <Label styleClass="field-label" text="Room Number:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                    <ChoiceBox fx:id="cmbRoom" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+
+                    <!-- CHECK-IN -->
+
+                    <Label styleClass="field-label" text="Check-in Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                    <DatePicker fx:id="dpCheckIn" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+
+                    <!-- CHECK-OUT -->
+
+                    <Label styleClass="field-label" text="Check-out Date:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                    <DatePicker fx:id="dpCheckOut" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+
+                    <!-- ROOM RATE -->
+
+                    <Label styleClass="field-label" text="Room Rate:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                    <TextField fx:id="txtRoomRate" editable="false" prefWidth="220.0" promptText="Room rate" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+
+                    <!-- STATUS -->
+
+                    <Label styleClass="field-label" text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+                    <ChoiceBox fx:id="cmbStatus" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+
+                    <Button onAction="#btnSaveOnAction" styleClass="success-button" text="Save Reservation" />
+
+                    <Button onAction="#btnUpdateOnAction" styleClass="primary-button" text="Update" />
+
+                    <Button onAction="#btnDeleteOnAction" styleClass="danger-button" text="Cancel Reservation" />
+
+                    <Button onAction="#btnClearOnAction" styleClass="secondary-button" text="Clear" />
+
+                </HBox>
+
+            </VBox>
+
+
+            <!-- RESERVATION TABLE -->
+
+            <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+
+                <Label styleClass="section-title" text="Reservation List" />
+
+
+                <!-- SEARCH -->
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <Label styleClass="field-label" text="Search:" />
+
+                    <TextField fx:id="txtSearch" promptText="ID, customer, room, status or date..." styleClass="input-field" HBox.hgrow="ALWAYS" />
+
+                </HBox>
+
+
+                <!-- TABLE -->
+
+                <TableView fx:id="tblReservations" VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="colReservationId" prefWidth="60.0" text="ID" />
+
+                        <TableColumn fx:id="colCustomerName" prefWidth="150.0" text="Customer Name" />
+
+                        <TableColumn fx:id="colRoomNumber" prefWidth="110.0" text="Room Number" />
+
+                        <TableColumn fx:id="colCheckIn" prefWidth="120.0" text="Check-in" />
+
+                        <TableColumn fx:id="colCheckOut" prefWidth="172.800048828125" text="Check-out" />
+
+                        <TableColumn fx:id="colRoomRate" prefWidth="142.39990234375" text="Room Rate" />
+
+                        <TableColumn fx:id="colStatus" prefWidth="180.0" text="Status" />
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

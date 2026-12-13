@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity"
+            maxWidth="-Infinity"
+            minHeight="-Infinity"
+            minWidth="-Infinity"
+            prefHeight="600.0"
+            prefWidth="1000.0"
+            style="-fx-background-color: #F3F6FB;"
+            stylesheets="@cssFile.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.grehasvillamanagement.controller.LayoutController">
+
+    <!-- TOP HEADER -->
+    <top>
+        <AnchorPane prefHeight="56.0"
+                    prefWidth="1000.0"
+                    style="-fx-background-color: #1a2b4c;"
+                    BorderPane.alignment="CENTER">
+
+            <children>
+
+                <Text fill="WHITE"
+                      layoutX="14.0"
+                      layoutY="29.0"
+                      text="Grehas Villa Management System"
+                      wrappingWidth="230.0">
+
+                    <font>
+                        <Font name="System Bold" size="14.0"/>
+                    </font>
+
+                </Text>
+
+                <Label fx:id="showMenu"
+                       layoutX="334.0"
+                       layoutY="15.0"
+                       text="Dashboard"
+                       textFill="WHITE"/>
+
+            </children>
+        </AnchorPane>
+    </top>
+
+    <padding>
+        <Insets bottom="10.0"/>
+    </padding>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefHeight="524.0"
+              prefWidth="186.0"
+              style="-fx-background-color: #1E3A5F;"
+              BorderPane.alignment="CENTER">
+
+            <BorderPane.margin>
+                <Insets left="10.0" top="10.0"/>
+            </BorderPane.margin>
+
+            <children>
+
+                <!-- Dashboard -->
+                <Button onAction="#clickdashboardbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Dashboard"/>
+
+                <!-- Customers -->
+                <Button onAction="#clickcustomerbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Customers"/>
+
+                <!-- Rooms -->
+                <Button onAction="#clickroombtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Rooms"/>
+
+                <!-- Restaurant -->
+                <Button onAction="#clickrestaurantbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Restaurant"/>
+
+                <!-- Restaurant Orders -->
+                <Button onAction="#clickrestaurantordersbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Restaurant Orders"/>
+
+                <!-- Reservations -->
+                <Button onAction="#clickreservationbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Reservations"/>
+
+                <!-- Inventory -->
+                <Button onAction="#clickinventorybtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Inventory"/>
+
+                <!-- Excursions -->
+                <Button onAction="#clickexcursionsbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Excursions"/>
+
+                <!-- Housekeeping -->
+                <Button onAction="#clickhousekeepingbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Housekeeping"/>
+
+                <!-- Billing -->
+                <Button onAction="#clickbillingbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Billing"/>
+
+                <!-- Reports -->
+                <Button onAction="#clickreportsbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Reports"/>
+
+                <!-- Admin -->
+                <Button onAction="#clickadminbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        styleClass="nav-button"
+                        text="Admin"/>
+
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <AnchorPane fx:id="mainAnchorPane"
+                    prefHeight="544.0"
+                    prefWidth="814.0"
+                    style="-fx-background-color: #F3F6FB;"
+                    BorderPane.alignment="CENTER">
+
+            <BorderPane.margin>
+                <Insets top="10.0"/>
+            </BorderPane.margin>
+
+        </AnchorPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1100.0" style="-fx-background-color: #EEF2F7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.AdminController">
+
+    <children>
+
+        <VBox spacing="18.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="20.0">
+
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <!-- HEADER -->
+
+            <VBox spacing="5.0">
+
+                <Label style="-fx-text-fill: #203E60;                               -fx-font-size: 25px;                               -fx-font-weight: bold;" text="User Management" />
+
+                <Label style="-fx-text-fill: #718096;                               -fx-font-size: 13px;" text="Manage system administrators and staff accounts" />
+
+            </VBox>
+
+
+            <!-- USER FORM CARD -->
+
+            <VBox spacing="15.0" style="-fx-background-color: white;                          -fx-background-radius: 12;                          -fx-border-color: #E1E7EF;                          -fx-border-radius: 12;">
+
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <Label style="-fx-font-size: 17px;                               -fx-font-weight: bold;                               -fx-text-fill: #203E60;" text="User Details" />
+
+                <GridPane hgap="15.0" vgap="10.0">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.33" />
+                        <ColumnConstraints percentWidth="33.33" />
+                        <ColumnConstraints percentWidth="33.34" />
+                    </columnConstraints>
+
+                    <!-- USERNAME -->
+
+                    <VBox spacing="7.0" GridPane.columnIndex="0">
+
+                        <Label style="-fx-font-weight: bold;                                       -fx-text-fill: #3C5879;" text="Username" />
+
+                        <TextField fx:id="txtUsername" prefHeight="38.0" promptText="Enter username" style="-fx-background-radius: 6;                                           -fx-border-radius: 6;" />
+
+                    </VBox>
+
+                    <!-- PASSWORD -->
+
+                    <VBox spacing="7.0" GridPane.columnIndex="1">
+
+                        <Label style="-fx-font-weight: bold;                                       -fx-text-fill: #3C5879;" text="Password" />
+
+                        <PasswordField fx:id="txtPassword" prefHeight="38.0" promptText="Enter password" style="-fx-background-radius: 6;                                               -fx-border-radius: 6;" />
+
+                    </VBox>
+
+                    <!-- ROLE -->
+
+                    <VBox spacing="7.0" GridPane.columnIndex="2">
+
+                        <Label style="-fx-font-weight: bold;                                       -fx-text-fill: #3C5879;" text="User Role" />
+
+                        <ComboBox fx:id="cmbRole" maxWidth="Infinity" prefHeight="38.0" promptText="Select role" />
+
+                    </VBox>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+
+
+                <!-- BUTTONS -->
+
+                <HBox spacing="10.0">
+
+                    <Button fx:id="btnSave" onAction="#btnSaveOnAction" prefHeight="38.0" style="-fx-background-color: #203E60;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;                                    -fx-background-radius: 6;                                    -fx-cursor: hand;" text="Save User" />
+
+                    <Button fx:id="btnUpdate" onAction="#btnUpdateOnAction" prefHeight="38.0" style="-fx-background-color: #B77B20;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;                                    -fx-background-radius: 6;                                    -fx-cursor: hand;" text="Update" />
+
+                    <Button fx:id="btnDeactivate" onAction="#btnDeactivateOnAction" prefHeight="38.0" style="-fx-background-color: #B43D32;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;                                    -fx-background-radius: 6;                                    -fx-cursor: hand;" text="Deactivate" />
+
+                    <Button fx:id="btnClear" onAction="#btnClearOnAction" prefHeight="38.0" style="-fx-background-color: #718096;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;                                    -fx-background-radius: 6;                                    -fx-cursor: hand;" text="Clear" />
+
+                </HBox>
+
+            </VBox>
+
+
+            <!-- USER TABLE CARD -->
+
+            <VBox spacing="15.0" style="-fx-background-color: white;                          -fx-background-radius: 12;                          -fx-border-color: #E1E7EF;                          -fx-border-radius: 12;" VBox.vgrow="ALWAYS">
+
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <!-- TABLE HEADER -->
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+
+                    <Label style="-fx-font-size: 17px;                                   -fx-font-weight: bold;                                   -fx-text-fill: #203E60;" text="Registered Users" />
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <TextField fx:id="txtSearch" onKeyReleased="#txtSearchOnKeyReleased" prefHeight="35.0" prefWidth="220.0" promptText="Search username..." />
+
+                    <Button onAction="#btnRefreshOnAction" prefHeight="35.0" style="-fx-background-color: #3C5879;                                    -fx-text-fill: white;                                    -fx-background-radius: 6;                                    -fx-cursor: hand;" text="Refresh" />
+
+                </HBox>
+
+
+                <!-- TABLE -->
+
+                <TableView fx:id="tblUsers" VBox.vgrow="ALWAYS">
+                          
+
+                    <columns>
+
+                        <TableColumn fx:id="colUserId" prefWidth="90.0" text="User ID" />
+
+                        <TableColumn fx:id="colUsername" prefWidth="375.2000503540039" text="Username" />
+
+                        <TableColumn fx:id="colRole" prefWidth="293.5999450683594" text="Role" />
+
+                        <TableColumn fx:id="colStatus" prefWidth="228.800048828125" text="Status" />
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="No users available" />
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

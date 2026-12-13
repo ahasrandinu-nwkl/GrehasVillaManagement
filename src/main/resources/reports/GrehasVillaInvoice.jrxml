@@ -1,0 +1,193 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="GrehasVillaInvoice" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35" uuid="ff4d1c41-20be-47a2-a752-e6ce86aa255e">
+	<parameter name="P_BILL_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA["INV-001"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_BILL_DATE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-11-20"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_GUEST_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Guest Name"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_RESERVATION_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA["RES-001"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_ROOM_DETAILS" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Deluxe Villa Room"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_CHECK_IN" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-11-18"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_CHECK_OUT" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-11-20"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_SUB_TOTAL" class="java.lang.String">
+		<defaultValueExpression><![CDATA["25000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_TAX" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2500.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_SERVICE_CHARGE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["1500.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_DISCOUNT" class="java.lang.String">
+		<defaultValueExpression><![CDATA["1000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_FINAL_AMOUNT" class="java.lang.String">
+		<defaultValueExpression><![CDATA["28000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_PAYMENT_METHOD" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Cash"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_PAID_AMOUNT" class="java.lang.String">
+		<defaultValueExpression><![CDATA["28000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_BALANCE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["0.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_STATUS" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PAID"]]></defaultValueExpression>
+	</parameter>
+	<title height="700">
+		<element kind="rectangle" uuid="f2b6701b-534b-438b-8b09-1b5725f821fe" x="0" y="0" width="515" height="105" backcolor="#1E3A5F" mode="Opaque"/>
+		<element kind="staticText" uuid="e0176b16-516e-4e99-9b7c-7b8958470cee" x="20" y="18" width="300" height="35" forecolor="#FFFFFF" fontName="SansSerif" fontSize="25.0" bold="true">
+			<text><![CDATA[GREHAS VILLA]]></text>
+		</element>
+		<element kind="staticText" uuid="7ea7f674-dec0-4a80-9134-97c3e0a362f0" x="22" y="57" width="280" height="20" forecolor="#E5A13A" fontSize="10.0">
+			<text><![CDATA[HOTEL & VILLA MANAGEMENT]]></text>
+		</element>
+		<element kind="staticText" uuid="fa0b9f13-826a-47fe-9b0e-cadb5698eb0f" x="22" y="78" width="300" height="15" forecolor="#FFFFFF" fontSize="8.0">
+			<text><![CDATA[Thank you for choosing Grehas Villa]]></text>
+		</element>
+		<element kind="staticText" uuid="f011d30d-3eae-4d60-8c29-7a2f35a93599" x="355" y="25" width="145" height="35" forecolor="#FFFFFF" fontSize="25.0" bold="true" hTextAlign="Right">
+			<text><![CDATA[INVOICE]]></text>
+		</element>
+		<element kind="staticText" uuid="2fb315dd-6302-481a-a966-ceeeffc9793e" x="355" y="66" width="145" height="18" forecolor="#FFFFFF" fontSize="10.0" hTextAlign="Right">
+			<text><![CDATA[OFFICIAL RECEIPT]]></text>
+		</element>
+		<element kind="staticText" uuid="8ab0803b-01a9-4814-ac05-b2f6cf10d00e" x="15" y="125" width="150" height="20" forecolor="#1E3A5F" fontSize="11.0" bold="true">
+			<text><![CDATA[INVOICE DETAILS]]></text>
+		</element>
+		<element kind="line" uuid="b88d3b45-7724-4461-9993-791b9076ee30" x="15" y="150" width="485" height="1">
+			<pen lineWidth="1.2" lineColor="#E5A13A"/>
+		</element>
+		<element kind="staticText" uuid="0699f5bc-9aa8-45ea-89b0-ad5028e1e1f6" x="15" y="165" width="110" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Invoice Number]]></text>
+		</element>
+		<element kind="textField" uuid="36700de3-84f7-4033-9a46-bdbaeb013120" x="125" y="165" width="135" height="20" fontSize="10.0" bold="true">
+			<expression><![CDATA[$P{P_BILL_ID}]]></expression>
+		</element>
+		<element kind="staticText" uuid="7a2b1fa5-9fe3-42a9-a8e8-61903f7dbaef" x="285" y="165" width="90" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Invoice Date]]></text>
+		</element>
+		<element kind="textField" uuid="e48973d3-5421-4a9b-b39f-35d7076dbb17" x="375" y="165" width="125" height="20" fontSize="10.0" bold="true">
+			<expression><![CDATA[$P{P_BILL_DATE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="cf176657-b09d-4af6-8b5c-a6b36aee3b84" x="15" y="205" width="200" height="20" forecolor="#1E3A5F" fontSize="11.0" bold="true">
+			<text><![CDATA[GUEST INFORMATION]]></text>
+		</element>
+		<element kind="line" uuid="945ac751-d9d8-4a2c-b5dd-76ed36d05de3" x="15" y="230" width="485" height="1">
+			<pen lineWidth="1.0" lineColor="#E5A13A"/>
+		</element>
+		<element kind="staticText" uuid="ac5405df-836d-4c69-8ab9-696edb63d929" x="15" y="245" width="110" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Guest Name]]></text>
+		</element>
+		<element kind="textField" uuid="983bbb57-0db9-4263-89ff-1731d92a2220" x="125" y="245" width="375" height="20" fontSize="11.0" bold="true">
+			<expression><![CDATA[$P{P_GUEST_NAME}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3a077a1a-705f-4e62-8d7e-e6a8ad1831e7" x="15" y="275" width="110" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Reservation ID]]></text>
+		</element>
+		<element kind="textField" uuid="f9ec7523-8b28-4a9c-b94f-83704047b4c4" x="125" y="275" width="135" height="20" fontSize="10.0">
+			<expression><![CDATA[$P{P_RESERVATION_ID}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3579cda7-20fb-4606-871d-52f868ab3f66" x="285" y="275" width="90" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Room Details]]></text>
+		</element>
+		<element kind="textField" uuid="9775945d-64ea-4847-be49-413459c5b300" x="375" y="275" width="125" height="20" fontSize="10.0">
+			<expression><![CDATA[$P{P_ROOM_DETAILS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="d471cb6f-d9e3-419e-88c4-06d616d64fdb" x="15" y="305" width="110" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Check In]]></text>
+		</element>
+		<element kind="textField" uuid="78b80e78-f1ce-473e-b73a-c05911b858be" x="125" y="305" width="135" height="20" fontSize="10.0">
+			<expression><![CDATA[$P{P_CHECK_IN}]]></expression>
+		</element>
+		<element kind="staticText" uuid="90071c30-f74e-42e1-946a-681dafe09edf" x="285" y="305" width="90" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Check Out]]></text>
+		</element>
+		<element kind="textField" uuid="d36263df-cee6-410c-a279-d1d9271cb0d4" x="375" y="305" width="125" height="20" fontSize="10.0">
+			<expression><![CDATA[$P{P_CHECK_OUT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="0a4d3daa-b90c-4f67-8fc9-d4f112cb20e6" x="15" y="350" width="200" height="20" forecolor="#1E3A5F" fontSize="11.0" bold="true">
+			<text><![CDATA[BILL SUMMARY]]></text>
+		</element>
+		<element kind="line" uuid="f84a9900-9a88-41f2-9a59-0c2aedaa216a" x="15" y="375" width="485" height="1">
+			<pen lineWidth="1.2" lineColor="#E5A13A"/>
+		</element>
+		<element kind="rectangle" uuid="1a6a9f7b-3fa9-4964-8762-8c1a99f3583c" x="15" y="390" width="485" height="28" backcolor="#1E3A5F" mode="Opaque"/>
+		<element kind="staticText" uuid="32feda8c-029d-4399-96da-99059505d491" x="27" y="396" width="250" height="17" forecolor="#FFFFFF" fontSize="10.0" bold="true">
+			<text><![CDATA[DESCRIPTION]]></text>
+		</element>
+		<element kind="staticText" uuid="cd3714ed-6ab2-4fc0-b913-c2f6aa00910c" x="350" y="396" width="130" height="17" forecolor="#FFFFFF" fontSize="10.0" bold="true" hTextAlign="Right">
+			<text><![CDATA[AMOUNT (LKR)]]></text>
+		</element>
+		<element kind="staticText" uuid="404f9eb8-514a-4db9-8cdc-594886c8c20f" x="27" y="430" width="250" height="20" fontSize="10.0">
+			<text><![CDATA[Sub Total]]></text>
+		</element>
+		<element kind="textField" uuid="0d2d8d45-270d-4fd4-9ab3-25403a5c40ac" x="350" y="430" width="130" height="20" fontSize="10.0" hTextAlign="Right">
+			<expression><![CDATA[$P{P_SUB_TOTAL}]]></expression>
+		</element>
+		<element kind="staticText" uuid="052a25e1-b106-4aa0-94b3-c8c54fc942f1" x="27" y="458" width="250" height="20" fontSize="10.0">
+			<text><![CDATA[Tax]]></text>
+		</element>
+		<element kind="textField" uuid="299bcfa2-9df3-45e3-b7ec-7649d234806f" x="350" y="458" width="130" height="20" fontSize="10.0" hTextAlign="Right">
+			<expression><![CDATA[$P{P_TAX}]]></expression>
+		</element>
+		<element kind="staticText" uuid="a8a559f4-4882-4e48-a690-5e0e326249b4" x="27" y="486" width="250" height="20" fontSize="10.0">
+			<text><![CDATA[Service Charge]]></text>
+		</element>
+		<element kind="textField" uuid="99ac6e0b-4b72-4bae-af10-28f9eb21910b" x="350" y="486" width="130" height="20" fontSize="10.0" hTextAlign="Right">
+			<expression><![CDATA[$P{P_SERVICE_CHARGE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ecca3db8-0b00-45ee-b79e-5a73b989a31e" x="27" y="514" width="250" height="20" fontSize="10.0">
+			<text><![CDATA[Discount]]></text>
+		</element>
+		<element kind="textField" uuid="965ebebb-69eb-4c83-9290-1620a50ebad9" x="350" y="514" width="130" height="20" forecolor="#C0392B" fontSize="10.0" hTextAlign="Right">
+			<expression><![CDATA[$P{P_DISCOUNT}]]></expression>
+		</element>
+		<element kind="rectangle" uuid="ad6990c6-4963-4074-a385-18a07026b12d" x="15" y="548" width="485" height="42" backcolor="#1E3A5F" mode="Opaque"/>
+		<element kind="staticText" uuid="922e29c9-a702-45e1-a858-84d2da282498" x="27" y="558" width="250" height="22" forecolor="#FFFFFF" fontSize="13.0" bold="true">
+			<text><![CDATA[GRAND TOTAL]]></text>
+		</element>
+		<element kind="textField" uuid="35305cb7-7567-499e-9104-4c58740a9f31" x="330" y="557" width="150" height="24" forecolor="#E5A13A" fontSize="15.0" bold="true" hTextAlign="Right">
+			<expression><![CDATA["LKR " + $P{P_FINAL_AMOUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="f1c0510a-4563-494d-b700-6f7e9b527365" x="15" y="610" width="200" height="20" forecolor="#1E3A5F" fontSize="11.0" bold="true">
+			<text><![CDATA[PAYMENT INFORMATION]]></text>
+		</element>
+		<element kind="line" uuid="bc535c58-8880-4168-8e9c-ce0966a2500c" x="15" y="635" width="485" height="1">
+			<pen lineWidth="1.0" lineColor="#E5A13A"/>
+		</element>
+		<element kind="staticText" uuid="a13b67c2-8965-4ca1-a562-28a3c55c741c" x="15" y="650" width="110" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Payment Method]]></text>
+		</element>
+		<element kind="textField" uuid="0d652d69-5c18-446a-a856-854768f9bd17" x="125" y="650" width="135" height="20" fontSize="10.0">
+			<expression><![CDATA[$P{P_PAYMENT_METHOD}]]></expression>
+		</element>
+		<element kind="staticText" uuid="703c0237-9502-44e9-bc8a-a076c4f0e8a7" x="285" y="650" width="90" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[Status]]></text>
+		</element>
+		<element kind="textField" uuid="e90eae8f-89a7-421e-9194-38f84d01ebe6" x="375" y="650" width="125" height="20" forecolor="#16865C" fontSize="10.0" bold="true">
+			<expression><![CDATA[$P{P_STATUS}]]></expression>
+		</element>
+	</title>
+	<pageFooter height="35">
+		<element kind="line" uuid="8d02e488-3c37-4876-9100-b976a0022a39" x="0" y="0" width="515" height="1">
+			<pen lineWidth="1.0" lineColor="#E5A13A"/>
+		</element>
+		<element kind="staticText" uuid="a44cb911-b67c-4dcd-a19c-11957c0abbfa" x="0" y="8" width="515" height="18" forecolor="#1E3A5F" fontSize="10.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[THANK YOU FOR STAYING WITH GREHAS VILLA!]]></text>
+		</element>
+	</pageFooter>
+</jasperReport>

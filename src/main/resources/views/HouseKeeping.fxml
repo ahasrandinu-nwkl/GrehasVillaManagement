@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="544.0" prefWidth="814.0" style="-fx-background-color: #F3F6FB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.HousekeepingController">
+
+    <children>
+
+        <VBox spacing="12.0" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="12.0">
+
+            <padding>
+                <Insets bottom="5" top="5" />
+            </padding>
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Label style="-fx-text-fill: #1E3A5F;" text="Housekeeping Management">
+                    <font>
+                        <Font name="System Bold" size="21" />
+                    </font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <TextField fx:id="txtSearch" prefWidth="140.0" promptText="Search Task ID" />
+
+                <Button onAction="#searchTask" style="-fx-background-color: #E5A13A;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Search" />
+
+            </HBox>
+
+            <!-- FORM CARD -->
+            <VBox spacing="10" style="-fx-background-color: white;                          -fx-background-radius: 10;                          -fx-padding: 14;">
+
+                <Label style="-fx-text-fill: #1E3A5F;                               -fx-font-size: 15px;                               -fx-font-weight: bold;" text="Task Information" />
+
+                <GridPane hgap="12" vgap="10">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15" />
+                        <ColumnConstraints percentWidth="35" />
+                        <ColumnConstraints percentWidth="15" />
+                        <ColumnConstraints percentWidth="35" />
+                    </columnConstraints>
+
+                    <Label text="Room ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                    <TextField fx:id="txtRoomId" promptText="Enter Room ID" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Task Type" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                    <ComboBox fx:id="cmbTaskType" maxWidth="Infinity" promptText="Select Task Type" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                    <TextField fx:id="txtDescription" promptText="Enter Description" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                    <ComboBox fx:id="cmbStatus" maxWidth="Infinity" promptText="Select Status" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label text="Scheduled Date" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                    <DatePicker fx:id="dpScheduledDate" maxWidth="Infinity" promptText="Scheduled Date" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Completed Date" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+                    <DatePicker fx:id="dpCompletedDate" maxWidth="Infinity" promptText="Completed Date" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+
+                <!-- ACTION BUTTONS -->
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+
+                    <Button onAction="#saveTask" prefWidth="85" style="-fx-background-color: #E5A13A;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;" text="Save" />
+
+                    <Button onAction="#updateTask" prefWidth="85" style="-fx-background-color: #1E3A5F;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;" text="Update" />
+
+                    <Button onAction="#deleteTask" prefWidth="85" style="-fx-background-color: #C0392B;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;" text="Delete" />
+
+                    <Button onAction="#clearFields" prefWidth="85" style="-fx-background-color: #64748B;                                    -fx-text-fill: white;                                    -fx-font-weight: bold;" text="Clear" />
+
+                </HBox>
+
+            </VBox>
+
+            <!-- TABLE CARD -->
+            <VBox spacing="8" style="-fx-background-color: white;                          -fx-background-radius: 10;                          -fx-padding: 12;" VBox.vgrow="ALWAYS">
+
+                <Label style="-fx-text-fill: #1E3A5F;                               -fx-font-size: 15px;                               -fx-font-weight: bold;" text="Housekeeping Task List" />
+
+                <TableView fx:id="tblHousekeeping" VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="colTaskId" prefWidth="65" text="Task ID" />
+
+                        <TableColumn fx:id="colRoomId" prefWidth="65" text="Room ID" />
+
+                        <TableColumn fx:id="colTaskType" prefWidth="100" text="Task Type" />
+
+                        <TableColumn fx:id="colDescription" prefWidth="130" text="Description" />
+
+                        <TableColumn fx:id="colStatus" prefWidth="100" text="Status" />
+
+                        <TableColumn fx:id="colScheduledDate" prefWidth="110" text="Scheduled Date" />
+
+                        <TableColumn fx:id="colCompletedDate" prefWidth="187.20001220703125" text="Completed Date" />
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="No Housekeeping Tasks Available" />
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

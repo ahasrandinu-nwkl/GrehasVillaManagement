@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="lk.ijse.grehasvillamanagement.controller.LoginController"
+    stylesheets="@cssFile.css"
+   
+    prefWidth="1000.0"
+    prefHeight="600.0">
+
+    <children>
+
+        <!-- Login Card -->
+
+        <VBox
+            alignment="CENTER_LEFT"
+            spacing="15.0"
+            maxWidth="480.0"
+            prefWidth="480.0"
+            styleClass="login-card">
+
+            <padding>
+                <Insets top="35.0" right="38.0"
+                        bottom="35.0" left="38.0"/>
+            </padding>
+
+            <!-- Application Title -->
+
+            <Label
+                text="Grehas Villa"
+                styleClass="login-title"/>
+
+            <Label
+                text="Management System · Sign in"
+                styleClass="login-subtitle"/>
+
+            <!-- Username -->
+
+            <VBox spacing="7.0">
+
+                <Label
+                    text="Username"
+                    styleClass="input-label"/>
+
+                <TextField
+                    fx:id="txtUsername"
+                    promptText="Enter your username"
+                    prefHeight="46.0"
+                    styleClass="login-input"/>
+
+            </VBox>
+
+            <!-- Password -->
+
+            <VBox spacing="7.0">
+
+                <Label
+                    text="Password"
+                    styleClass="input-label"/>
+
+                <PasswordField
+                    fx:id="txtPassword"
+                    promptText="Enter your password"
+                    prefHeight="46.0"
+                    styleClass="login-input"/>
+
+            </VBox>
+
+            <!-- Login Button -->
+
+            <Button
+                text="Login"
+                onAction="#btnLoginOnAction"
+                maxWidth="Infinity"
+                prefHeight="50.0"
+                styleClass="login-button"/>
+
+            <!-- User Roles -->
+
+            <Label
+                text="Roles: Owner · Front Desk Executive · Kitchen Staff"
+                wrapText="true"
+                styleClass="login-footer"/>
+
+        </VBox>
+
+        <!-- Close Button -->
+
+        <Button
+            text="✕"
+            StackPane.alignment="TOP_RIGHT"
+            onAction="#btnCloseOnAction"
+            styleClass="close-button">
+
+            <StackPane.margin>
+                <Insets top="15.0" right="15.0"/>
+            </StackPane.margin>
+
+        </Button>
+
+    </children>
+
+</StackPane>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="544.0" prefWidth="814.0" style="-fx-background-color: #F3F6FB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.BillingController">
+
+    <children>
+
+        <VBox spacing="12" AnchorPane.bottomAnchor="12" AnchorPane.leftAnchor="15" AnchorPane.rightAnchor="15" AnchorPane.topAnchor="12">
+
+            <padding>
+                <Insets bottom="5" top="5" />
+            </padding>
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Label style="-fx-text-fill: #1E3A5F;" text="Billing Management">
+                    <font>
+                        <Font name="System Bold" size="21" />
+                    </font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <TextField fx:id="txtSearchBill" prefWidth="130" promptText="Search Bill ID" />
+
+                <Button onAction="#searchBill" style="-fx-background-color: #E5A13A;                                -fx-text-fill: white;                                -fx-font-weight: bold;" text="Search" />
+
+            </HBox>
+
+            <!-- TABS -->
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+                <!-- BILL TAB -->
+                <Tab text="Bill Management">
+
+                    <VBox spacing="10" style="-fx-background-color: #F3F6FB;">
+
+                        <padding>
+                            <Insets bottom="10" left="10" right="10" top="12" />
+                        </padding>
+
+                        <!-- BILL FORM -->
+                        <VBox spacing="9" style="-fx-background-color: white;                                      -fx-background-radius: 10;                                      -fx-padding: 12;">
+
+                            <Label style="-fx-text-fill: #1E3A5F;                                           -fx-font-size: 15px;                                           -fx-font-weight: bold;" text="Bill Information" />
+
+                            <GridPane hgap="10" vgap="8">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="15" />
+                                    <ColumnConstraints percentWidth="35" />
+                                    <ColumnConstraints percentWidth="15" />
+                                    <ColumnConstraints percentWidth="35" />
+                                </columnConstraints>
+
+                                <Label text="Bill ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                <TextField fx:id="txtBillId" editable="false" promptText="Auto Generated" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Reservation ID" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                                <TextField fx:id="txtReservationId" promptText="Reservation ID" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                <Label text="Order ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                <TextField fx:id="txtOrderId" promptText="Order ID" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Bill Date" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                                <DatePicker fx:id="dpBillDate" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                <Label text="Sub Total" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                                <TextField fx:id="txtSubTotal" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Tax" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+                                <TextField fx:id="txtTax" promptText="0.00" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                                <Label text="Service Charge" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                                <TextField fx:id="txtServiceCharge" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                <Label text="Discount" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+
+                                <TextField fx:id="txtDiscount" promptText="0.00" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                                <Label text="Final Amount" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+
+                                <TextField fx:id="txtFinalAmount" editable="false" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+
+                                <ComboBox fx:id="cmbBillStatus" maxWidth="Infinity" promptText="Select Status" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+
+                            </GridPane>
+
+                            <!-- BILL BUTTONS -->
+                            <HBox alignment="CENTER_RIGHT" spacing="8">
+
+                                <Button onAction="#saveBill" prefWidth="75" style="-fx-background-color: #E5A13A;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Save" />
+
+                                <Button onAction="#updateBill" prefWidth="75" style="-fx-background-color: #1E3A5F;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Update" />
+
+                                <Button onAction="#deleteBill" prefWidth="75" style="-fx-background-color: #C0392B;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Delete" />
+
+                                <Button onAction="#clearBillFields" prefWidth="75" style="-fx-background-color: #64748B;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Clear" />
+
+                                <Button onAction="#printInvoice" prefWidth="110" style="-fx-background-color: #16865C;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Print Invoice" />
+
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- BILL TABLE -->
+                        <VBox spacing="7" style="-fx-background-color: white;                                      -fx-background-radius: 10;                                      -fx-padding: 10;" VBox.vgrow="ALWAYS">
+
+                            <Label style="-fx-text-fill: #1E3A5F;                                           -fx-font-size: 14px;                                           -fx-font-weight: bold;" text="Bill Records" />
+
+                            <TableView fx:id="tblBills" VBox.vgrow="ALWAYS">
+
+                                <columns>
+
+                                    <TableColumn fx:id="colBillId" prefWidth="60" text="Bill ID" />
+
+                                    <TableColumn fx:id="colReservationId" prefWidth="179.20001983642578" text="Reservation" />
+
+                                    <TableColumn fx:id="colSubTotal" prefWidth="138.39996337890625" text="Subtotal" />
+
+                                    <TableColumn fx:id="colTax" prefWidth="107.19998168945312" text="Tax" />
+
+                                    <TableColumn fx:id="colFinalAmount" prefWidth="137.59991455078125" text="Final Amount" />
+
+                                    <TableColumn fx:id="colBillStatus" prefWidth="120.00006103515625" text="Status" />
+
+                                </columns>
+
+                                <placeholder>
+                                    <Label text="No Bills Available" />
+                                </placeholder>
+
+                            </TableView>
+
+                        </VBox>
+
+                    </VBox>
+
+                </Tab>
+
+                <!-- PAYMENT TAB -->
+                <Tab text="Payment Management">
+
+                    <VBox spacing="12" style="-fx-background-color: #F3F6FB;">
+
+                        <padding>
+                            <Insets bottom="12" left="12" right="12" top="12" />
+                        </padding>
+
+                        <VBox spacing="10" style="-fx-background-color: white;                                      -fx-background-radius: 10;                                      -fx-padding: 15;">
+
+                            <Label style="-fx-text-fill: #1E3A5F;                                           -fx-font-size: 16px;                                           -fx-font-weight: bold;" text="Payment Information" />
+
+                            <GridPane hgap="12" vgap="12">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="20" />
+                                    <ColumnConstraints percentWidth="30" />
+                                    <ColumnConstraints percentWidth="20" />
+                                    <ColumnConstraints percentWidth="30" />
+                                </columnConstraints>
+
+                                <Label text="Payment ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                <TextField fx:id="txtPaymentId" editable="false" promptText="Auto Generated" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Bill ID" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                                <TextField fx:id="txtPaymentBillId" promptText="Enter Bill ID" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                <Label text="Amount" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                <TextField fx:id="txtPaymentAmount" promptText="Enter Amount" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Payment Method" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                                <ComboBox fx:id="cmbPaymentMethod" maxWidth="Infinity" promptText="Select Method" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                <Label text="Payment Type" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                                <ComboBox fx:id="cmbPaymentType" maxWidth="Infinity" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Payment Date" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+                                <DatePicker fx:id="dpPaymentDate" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+
+                            </GridPane>
+
+                            <HBox alignment="CENTER_RIGHT" spacing="10">
+
+                                <Button onAction="#savePayment" style="-fx-background-color: #E5A13A;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Save Payment" />
+
+                                <Button onAction="#clearPaymentFields" style="-fx-background-color: #64748B;                                                -fx-text-fill: white;                                                -fx-font-weight: bold;" text="Clear" />
+
+                            </HBox>
+
+                        </VBox>
+
+                        <VBox spacing="8" style="-fx-background-color: white;                                      -fx-background-radius: 10;                                      -fx-padding: 12;" VBox.vgrow="ALWAYS">
+
+                            <Label style="-fx-text-fill: #1E3A5F;                                           -fx-font-size: 15px;                                           -fx-font-weight: bold;" text="Payment History" />
+
+                            <TableView fx:id="tblPayments" VBox.vgrow="ALWAYS">
+
+                                <columns>
+
+                                    <TableColumn fx:id="colPaymentId" prefWidth="90" text="Payment ID" />
+
+                                    <TableColumn fx:id="colPaymentBillId" prefWidth="70" text="Bill ID" />
+
+                                    <TableColumn fx:id="colPaymentAmount" prefWidth="100" text="Amount" />
+
+                                    <TableColumn fx:id="colPaymentMethod" prefWidth="100" text="Method" />
+
+                                    <TableColumn fx:id="colPaymentType" prefWidth="100" text="Type" />
+
+                                    <TableColumn fx:id="colPaymentDate" prefWidth="120" text="Date" />
+
+                                </columns>
+
+                                <placeholder>
+                                    <Label text="No Payments Available" />
+                                </placeholder>
+
+                            </TableView>
+
+                        </VBox>
+
+                    </VBox>
+
+                </Tab>
+
+            </TabPane>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

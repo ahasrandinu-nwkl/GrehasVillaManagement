@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="530.0" prefWidth="800.0" style="-fx-background-color: #F3F6FB;" stylesheets="@cssFile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.DashboardController">
+
+    <children>
+
+        <VBox spacing="18.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+
+            <children>
+
+                <!-- WELCOME SECTION -->
+
+                <VBox spacing="5.0">
+                    <Label style="-fx-font-size: 25px;                                   -fx-font-weight: bold;                                   -fx-text-fill: #203E60;" text="Welcome to Grehas Villa" />
+
+                    <Label style="-fx-font-size: 13px;                                   -fx-text-fill: #718096;" text="Here is your villa overview for today." />
+                </VBox>
+
+
+                <!-- SUMMARY CARDS -->
+
+                <HBox spacing="12.0">
+
+                    <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+
+                        <Label style="-fx-text-fill: #718096;                                       -fx-font-size: 12px;" text="TOTAL ROOMS" />
+
+                        <Label fx:id="lblTotalRooms" style="-fx-font-size: 27px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #203E60;" text="20" />
+
+                    </VBox>
+
+
+                    <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+
+                        <Label style="-fx-text-fill: #718096;                                       -fx-font-size: 12px;" text="AVAILABLE ROOMS" />
+
+                        <Label fx:id="lblAvailableRooms" style="-fx-font-size: 27px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #2E8055;" text="12" />
+
+                    </VBox>
+
+
+                    <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+
+                        <Label style="-fx-text-fill: #718096;                                       -fx-font-size: 12px;" text="OCCUPIED ROOMS" />
+
+                        <Label fx:id="lblOccupiedRooms" style="-fx-font-size: 27px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #B77B20;" text="8" />
+
+                    </VBox>
+
+
+                    <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+
+                        <Label style="-fx-text-fill: #718096;                                       -fx-font-size: 12px;" text="TODAY'S REVENUE" />
+
+                        <Label fx:id="lblRevenue" style="-fx-font-size: 22px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #203E60;" text="Rs. 45,000" />
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- LOWER SECTION -->
+
+                <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+
+                    <!-- RECENT RESERVATIONS -->
+
+                    <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS">
+
+                        <Label style="-fx-font-size: 17px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #203E60;" text="Recent Reservations" />
+
+                        <TableView fx:id="tblRecentReservations" VBox.vgrow="ALWAYS">
+
+                            <columns>
+
+                                <TableColumn fx:id="colGuest" prefWidth="145.60006713867188" text="Guest" />
+
+                                <TableColumn fx:id="colRoom" prefWidth="82.4000244140625" text="Room" />
+
+                                <TableColumn fx:id="colCheckIn" prefWidth="102.39996337890625" text="Check-in" />
+
+                                <TableColumn fx:id="colStatus" prefWidth="163.99993896484375" text="Status" />
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+
+                    <!-- RIGHT SUMMARY PANEL -->
+
+                    <VBox prefWidth="210.0" spacing="15.0" styleClass="card">
+
+                        <Label style="-fx-font-size: 17px;                                       -fx-font-weight: bold;                                       -fx-text-fill: #203E60;" text="Quick Summary" />
+
+                        <VBox spacing="5.0">
+                            <Label style="-fx-text-fill: #718096;" text="Today's Arrivals" />
+
+                            <Label fx:id="lblArrivals" style="-fx-font-size: 20px;                                           -fx-font-weight: bold;                                           -fx-text-fill: #203E60;" text="5 Guests" />
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <Label style="-fx-text-fill: #718096;" text="Today's Check-outs" />
+
+                            <Label fx:id="lblCheckouts" style="-fx-font-size: 20px;                                           -fx-font-weight: bold;                                           -fx-text-fill: #203E60;" text="3 Guests" />
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <Label style="-fx-text-fill: #718096;" text="Low Stock Alerts" />
+
+                            <Label fx:id="lblLowStock" style="-fx-font-size: 20px;                                           -fx-font-weight: bold;                                           -fx-text-fill: #B43D32;" text="2 Items" />
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+            </children>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>
