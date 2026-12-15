@@ -27,9 +27,7 @@ import lk.ijse.grehasvillamanagement.service.SeasonalRateService;
 
 public class ReservationController implements Initializable {
 
-    // =========================================
     // FXML COMPONENTS
-    // =========================================
 
     @FXML private ChoiceBox<String> cmbCustomer;
     @FXML private ChoiceBox<String> cmbRoom;
@@ -53,9 +51,7 @@ public class ReservationController implements Initializable {
     @FXML private TableColumn<Reservation, String> colStatus;
 
 
-    // =========================================
     // SERVICES
-    // =========================================
 
     private final ReservationService reservationService =
             new ReservationService();
@@ -70,9 +66,8 @@ public class ReservationController implements Initializable {
             new SeasonalRateService();
 
 
-    // =========================================
     // DATA
-    // =========================================
+    
 
     private List<Customer> customerList;
     private List<Room> roomList;
@@ -87,9 +82,7 @@ public class ReservationController implements Initializable {
     private boolean loadingReservation = false;
 
 
-    // =========================================
     // INITIALIZE
-    // =========================================
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -114,9 +107,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // TABLE COLUMN SETUP
-    // =========================================
 
     private void setupTableColumns() {
 
@@ -150,9 +141,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // STATUS SETUP
-    // =========================================
 
     private void setupStatus() {
 
@@ -168,9 +157,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // LOAD CUSTOMERS
-    // =========================================
 
     private void loadCustomers() {
 
@@ -197,9 +184,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // LOAD ROOMS
-    // =========================================
 
     private void loadRooms() {
 
@@ -226,9 +211,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // ROOM RATE LISTENERS
-    // =========================================
 
     private void setupRoomRateListeners() {
 
@@ -238,9 +221,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // CALCULATE SEASONAL ROOM RATE
-    // =========================================
 
     private void setRoomRate() {
 
@@ -296,9 +277,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // LOAD RESERVATIONS
-    // =========================================
 
     private void loadReservations() {
 
@@ -326,9 +305,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // SEARCH SETUP
-    // =========================================
 
     private void setupSearch() {
 
@@ -341,9 +318,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // APPLY SEARCH
-    // =========================================
 
     private void applySearch(String searchText) {
 
@@ -404,9 +379,8 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // TEXT SEARCH HELPER
-    // =========================================
+    
 
     private boolean containsText(
             String value,
@@ -417,9 +391,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // TABLE ROW SELECTION
-    // =========================================
 
     private void setupTableSelection() {
 
@@ -437,9 +409,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // FILL FORM WITH SELECTED RESERVATION
-    // =========================================
 
     private void fillForm(Reservation reservation) {
 
@@ -520,9 +490,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // VALIDATION
-    // =========================================
 
     private boolean validateFields() {
 
@@ -610,9 +578,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // CREATE RESERVATION
-    // =========================================
 
     @FXML
     private void btnSaveOnAction() {
@@ -704,9 +670,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // UPDATE RESERVATION
-    // =========================================
 
     @FXML
     private void btnUpdateOnAction() {
@@ -828,9 +792,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // CANCEL RESERVATION (SOFT DELETE)
-    // =========================================
 
     @FXML
     private void btnDeleteOnAction() {
@@ -904,9 +866,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // REFRESH TABLE
-    // =========================================
 
     private void refreshReservations() {
 
@@ -916,9 +876,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // CLEAR FORM
-    // =========================================
 
     @FXML
     private void btnClearOnAction() {
@@ -961,9 +919,7 @@ public class ReservationController implements Initializable {
     }
 
 
-    // =========================================
     // ALERT METHODS
-    // =========================================
 
     private void showSuccess(String message) {
 

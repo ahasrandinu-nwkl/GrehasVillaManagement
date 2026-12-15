@@ -11,9 +11,7 @@ import lk.ijse.grehasvillamanagement.db.DBConnection;
 
 public class SeasonalRateDAO {
 
-    // =====================================
     // GET SEASONAL ADJUSTMENT PERCENT
-    // =====================================
 
     public double getAdjustmentPercent(
             int categoryId,

@@ -12,9 +12,7 @@ public class ReservationService {
             new ReservationDAO();
 
 
-    // =====================================
     // GET TODAY'S ARRIVALS
-    // =====================================
 
     public int getTodayArrivals() throws SQLException {
 
@@ -22,9 +20,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // GET TODAY'S CHECK-OUTS
-    // =====================================
 
     public int getTodayCheckouts() throws SQLException {
 
@@ -32,9 +28,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // GET RECENT RESERVATIONS
-    // =====================================
 
     public List<Reservation> getRecentReservations()
             throws SQLException {
@@ -43,9 +37,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // SAVE RESERVATION
-    // =====================================
 
     public boolean saveReservation(Reservation reservation)
             throws SQLException {
@@ -54,9 +46,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // GET ALL RESERVATIONS
-    // =====================================
 
     public List<Reservation> getAllReservations()
             throws SQLException {
@@ -65,9 +55,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // CHECK ROOM AVAILABILITY
-    // =====================================
 
     public boolean isRoomAvailable(
             int roomId,
@@ -82,9 +70,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // CHECK AVAILABILITY FOR UPDATE
-    // =====================================
 
     public boolean isRoomAvailableForUpdate(
             int roomId,
@@ -101,9 +87,7 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // UPDATE RESERVATION
-    // =====================================
 
     public boolean updateReservation(Reservation reservation)
             throws SQLException {
@@ -112,10 +96,9 @@ public class ReservationService {
     }
 
 
-    // =====================================
     // CANCEL RESERVATION
-    // =====================================
 
+    
     public boolean deleteReservation(int reservationId)
             throws SQLException {
 

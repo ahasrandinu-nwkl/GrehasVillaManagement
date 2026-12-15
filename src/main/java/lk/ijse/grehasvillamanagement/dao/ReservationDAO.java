@@ -13,9 +13,7 @@ import lk.ijse.grehasvillamanagement.model.Reservation;
 
 public class ReservationDAO {
 
-    // =====================================
     // GET TODAY'S ARRIVALS
-    // =====================================
 
     public int getTodayArrivals() throws SQLException {
 
@@ -39,9 +37,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // GET TODAY'S CHECK-OUTS
-    // =====================================
 
     public int getTodayCheckouts() throws SQLException {
 
@@ -65,9 +61,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // GET RECENT RESERVATIONS
-    // =====================================
 
     public List<Reservation> getRecentReservations()
             throws SQLException {
@@ -111,9 +105,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // SAVE RESERVATION
-    // =====================================
 
     public boolean saveReservation(Reservation reservation)
             throws SQLException {
@@ -147,9 +139,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // GET ALL RESERVATIONS
-    // =====================================
 
     public List<Reservation> getAllReservations()
             throws SQLException {
@@ -232,9 +222,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // CHECK ROOM AVAILABILITY
-    // =====================================
 
     public boolean isRoomAvailable(
             int roomId,
@@ -271,9 +259,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // CHECK ROOM AVAILABILITY FOR UPDATE
-    // =====================================
 
     public boolean isRoomAvailableForUpdate(
             int roomId,
@@ -314,9 +300,8 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
+    
     // UPDATE RESERVATION
-    // =====================================
 
     public boolean updateReservation(Reservation reservation)
             throws SQLException {
@@ -355,9 +340,7 @@ public class ReservationDAO {
     }
 
 
-    // =====================================
     // CANCEL RESERVATION (SOFT DELETE)
-    // =====================================
 
     public boolean deleteReservation(int reservationId)
             throws SQLException {

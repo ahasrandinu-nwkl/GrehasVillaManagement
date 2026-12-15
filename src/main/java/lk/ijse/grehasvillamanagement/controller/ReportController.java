@@ -30,17 +30,13 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ReportController implements Initializable {
 
-    // ==========================================
     // 1. REPORT SERVICE
-    // ==========================================
 
     private final ReportService reportService =
             new ReportService();
 
 
-    // ==========================================
     // 2. SUMMARY CARD LABELS
-    // ==========================================
 
     @FXML
     private Label lblTotalRevenue;
@@ -52,9 +48,7 @@ public class ReportController implements Initializable {
     private Label lblTotalPayments;
 
 
-    // ==========================================
     // 3. DAILY REVENUE REPORT
-    // ==========================================
 
     @FXML
     private DatePicker dpRevenueDate;
@@ -69,9 +63,7 @@ public class ReportController implements Initializable {
     private TableView<Map<String, Object>> tblDailyBills;
 
 
-    // ==========================================
     // 4. RESERVATION REPORT
-    // ==========================================
 
     @FXML
     private ComboBox<String> cmbReservationStatus;
@@ -80,9 +72,7 @@ public class ReportController implements Initializable {
     private TableView<Map<String, Object>> tblReservations;
 
 
-    // ==========================================
     // 5. ROOM OCCUPANCY REPORT
-    // ==========================================
 
     @FXML
     private Label lblTotalRooms;
@@ -100,17 +90,14 @@ public class ReportController implements Initializable {
     private TableView<Map<String, Object>> tblRooms;
 
 
-    // ==========================================
     // 6. PAYMENT REPORT
-    // ==========================================
 
     @FXML
     private TableView<Map<String, Object>> tblPayments;
 
 
-    // ==========================================
     // 7. INVENTORY REPORT
-    // ==========================================
+  
 
     @FXML
     private ComboBox<String> cmbInventoryStatus;
@@ -119,9 +106,9 @@ public class ReportController implements Initializable {
     private TableView<Map<String, Object>> tblInventory;
 
 
-    // ==========================================
+   
     // 8. INITIALIZE
-    // ==========================================
+  
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -195,9 +182,9 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
+
     // 9. SUMMARY REPORT
-    // ==========================================
+  
 
     private void loadReportSummary() {
 
@@ -255,9 +242,9 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
+   
     // 10. DAILY REVENUE REPORT
-    // ==========================================
+   
 
     @FXML
     private void loadDailyRevenueReport() {
@@ -306,9 +293,9 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
+   
     // 11. RESERVATION REPORT
-    // ==========================================
+  
 
     @FXML
     private void loadReservationReport() {
@@ -345,9 +332,9 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
+  
     // 12. ROOM OCCUPANCY REPORT
-    // ==========================================
+  
 
     @FXML
     private void loadRoomOccupancyReport() {
@@ -393,9 +380,9 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
+    
     // 13. PAYMENT REPORT
-    // ==========================================
+   
 
     @FXML
     private void loadPaymentReport() {
@@ -419,9 +406,8 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 14. INVENTORY REPORT
-    // ==========================================
+   
 
     @FXML
     private void loadInventoryReport() {
@@ -458,9 +444,8 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 15. TABLE COLUMN CONFIGURATION
-    // ==========================================
+   
 
     private void addColumn(
             TableView<Map<String, Object>> table,
@@ -486,9 +471,8 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 16. DAILY BILL TABLE
-    // ==========================================
+    
 
     private void configureDailyBillTable() {
 
@@ -502,9 +486,8 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 17. RESERVATION TABLE
-    // ==========================================
+  
 
     private void configureReservationTable() {
 
@@ -531,9 +514,7 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 18. ROOM TABLE
-    // ==========================================
 
     private void configureRoomTable() {
 
@@ -547,9 +528,7 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 19. PAYMENT TABLE
-    // ==========================================
 
     private void configurePaymentTable() {
 
@@ -571,9 +550,7 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 20. INVENTORY TABLE
-    // ==========================================
 
     private void configureInventoryTable() {
 
@@ -593,9 +570,7 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 21. REFRESH ALL REPORTS
-    // ==========================================
 
     @FXML
     private void refreshReportSummary() {
@@ -614,9 +589,7 @@ public class ReportController implements Initializable {
     }
 
 
-    // ==========================================
     // 22. ERROR ALERT
-    // ==========================================
 
     private void showError(String message) {
 

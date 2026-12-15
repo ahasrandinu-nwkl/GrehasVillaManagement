@@ -11,9 +11,7 @@ public class InventoryService {
 
     private final InventoryDAO inventoryDAO = new InventoryDAO();
 
-    // =====================================
     // SAVE INVENTORY ITEM
-    // =====================================
 
     public boolean saveInventoryStock(InventoryStock stock)
             throws SQLException {
@@ -23,9 +21,7 @@ public class InventoryService {
         return inventoryDAO.saveInventoryStock(stock);
     }
 
-    // =====================================
     // GET ALL INVENTORY ITEMS
-    // =====================================
 
     public List<InventoryStock> getAllInventoryStock()
             throws SQLException {
@@ -33,9 +29,7 @@ public class InventoryService {
         return inventoryDAO.getAllInventoryStock();
     }
 
-    // =====================================
     // UPDATE INVENTORY ITEM
-    // =====================================
 
     public boolean updateInventoryStock(InventoryStock stock)
             throws SQLException {
@@ -49,9 +43,7 @@ public class InventoryService {
         return inventoryDAO.updateInventoryStock(stock);
     }
 
-    // =====================================
     // DELETE INVENTORY ITEM
-    // =====================================
 
     public boolean deleteInventoryStock(int stockId)
             throws SQLException {
@@ -63,18 +55,14 @@ public class InventoryService {
         return inventoryDAO.deleteInventoryStock(stockId);
     }
 
-    // =====================================
     // GET LOW STOCK COUNT
-    // =====================================
 
     public int getLowStockCount() throws SQLException {
 
         return inventoryDAO.getLowStockCount();
     }
 
-    // =====================================
     // STOCK IN
-    // =====================================
 
     public boolean stockIn(int stockId, BigDecimal amount)
             throws SQLException {
@@ -84,9 +72,7 @@ public class InventoryService {
         return inventoryDAO.adjustStock(stockId, amount, true);
     }
 
-    // =====================================
     // STOCK OUT
-    // =====================================
 
     public boolean stockOut(int stockId, BigDecimal amount)
             throws SQLException {
@@ -96,9 +82,7 @@ public class InventoryService {
         return inventoryDAO.adjustStock(stockId, amount, false);
     }
 
-    // =====================================
     // VALIDATE INVENTORY ITEM
-    // =====================================
 
     private void validateStock(InventoryStock stock) {
 
@@ -154,9 +138,7 @@ public class InventoryService {
         }
     }
 
-    // =====================================
     // VALIDATE STOCK ADJUSTMENT
-    // =====================================
 
     private void validateAdjustment(int stockId, BigDecimal amount) {
 

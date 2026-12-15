@@ -16,9 +16,7 @@ public class BillingService {
     private final BillingDAO billingDAO = new BillingDAO();
     private final PaymentDAO paymentDAO = new PaymentDAO();
 
-    // =====================================
     // BILL OPERATIONS
-    // =====================================
 
     public boolean saveBill(Bill bill) throws SQLException {
         return billingDAO.saveBill(bill);
@@ -46,9 +44,7 @@ public class BillingService {
         return billingDAO.getTodayRevenue();
     }
 
-    // =====================================
     // PAYMENT OPERATIONS
-    // =====================================
 
     // Get Total Paid Amount
 
@@ -226,9 +222,7 @@ public class BillingService {
         return paymentDAO.getPaymentsByBillId(billId);
     }
 
-    // =====================================
     // INVOICE OPERATIONS
-    // =====================================
 
     public Reservation getReservationDetailsForInvoice(
             int reservationId) throws SQLException {

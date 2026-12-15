@@ -18,17 +18,13 @@ public class Reservation {
     private double roomRate;
 
 
-    // =====================================
     // DEFAULT CONSTRUCTOR
-    // =====================================
 
     public Reservation() {
     }
 
 
-    // =====================================
     // CONSTRUCTOR FOR RECENT RESERVATIONS
-    // =====================================
 
     public Reservation(
             String customerName,
@@ -43,9 +39,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // RESERVATION ID
-    // =====================================
 
     public int getReservationId() {
         return reservationId;
@@ -56,9 +50,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // CUSTOMER ID
-    // =====================================
 
     public int getCustomerId() {
         return customerId;
@@ -69,9 +61,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // ROOM ID
-    // =====================================
 
     public int getRoomId() {
         return roomId;
@@ -82,9 +72,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // CREATED BY
-    // =====================================
 
     public int getCreatedBy() {
         return createdBy;
@@ -95,9 +83,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // CUSTOMER NAME
-    // =====================================
 
     public String getCustomerName() {
         return customerName;
@@ -107,10 +93,7 @@ public class Reservation {
         this.customerName = customerName;
     }
 
-
-    // =====================================
     // ROOM NUMBER
-    // =====================================
 
     public String getRoomNumber() {
         return roomNumber;
@@ -121,9 +104,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // CHECK-IN DATE
-    // =====================================
 
     public String getCheckInDate() {
         return checkInDate;
@@ -134,9 +115,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // CHECK-OUT DATE
-    // =====================================
 
     public String getCheckOutDate() {
         return checkOutDate;
@@ -147,9 +126,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // ROOM RATE
-    // =====================================
 
     public double getRoomRate() {
         return roomRate;
@@ -160,9 +137,7 @@ public class Reservation {
     }
 
 
-    // =====================================
     // STATUS
-    // =====================================
 
     public String getStatus() {
         return status;

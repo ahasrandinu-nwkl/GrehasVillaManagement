@@ -17,9 +17,7 @@ import java.time.LocalDate;
 
 public class ReportDAO {
 
-    // ==========================================
     // 1. SUMMARY CARD METHODS
-    // ==========================================
 
     // Get Total Revenue
     public BigDecimal getTotalRevenue() throws SQLException {
@@ -73,9 +71,7 @@ public class ReportDAO {
     }
 
 
-    // ==========================================
     // 2. DAILY REVENUE REPORT
-    // ==========================================
 
     // Get Revenue for Selected Date
     public BigDecimal getDailyRevenue(LocalDate date)
@@ -165,9 +161,7 @@ public class ReportDAO {
     }
 
 
-    // ==========================================
     // 3. RESERVATION REPORT
-    // ==========================================
 
     public List<Map<String, Object>> getReservationReport()
             throws SQLException {
@@ -206,9 +200,7 @@ public class ReportDAO {
     }
 
 
-    // ==========================================
     // 4. ROOM OCCUPANCY REPORT
-    // ==========================================
 
     // Get Room Occupancy Summary
     public Map<String, Object> getRoomOccupancySummary()
@@ -286,9 +278,7 @@ public class ReportDAO {
     }
 
 
-    // ==========================================
     // 5. PAYMENT REPORT
-    // ==========================================
 
     public List<Map<String, Object>> getPaymentReport()
             throws SQLException {
@@ -329,9 +319,8 @@ public class ReportDAO {
     }
 
 
-    // ==========================================
     // 6. INVENTORY REPORT
-    // ==========================================
+    
 
     public List<Map<String, Object>> getInventoryReport()
             throws SQLException {

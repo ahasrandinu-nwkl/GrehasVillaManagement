@@ -50,9 +50,7 @@ public class ReportService {
             new DecimalFormat("#,##0.00");
 
 
-    // ==========================================
     // 1. GENERATE INVOICE PDF
-    // ==========================================
 
     public String generateInvoicePdf(
             Map<String, Object> invoiceParameters,
@@ -137,9 +135,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 2. PREPARE INVOICE PARAMETERS
-    // ==========================================
 
     private Map<String, Object> prepareInvoiceParameters(
             Map<String, Object> invoiceParameters)
@@ -186,9 +182,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 3. FORMAT MONEY
-    // ==========================================
 
     public String formatMoney(BigDecimal amount) {
 
@@ -202,9 +196,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 4. FORMAT DATE
-    // ==========================================
 
     public String formatDate(LocalDate date) {
 
@@ -216,9 +208,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 5. FORMAT DATE TIME
-    // ==========================================
 
     public String formatDateTime(LocalDateTime dateTime) {
 
@@ -230,9 +220,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 6. CALCULATE BALANCE
-    // ==========================================
 
     public BigDecimal calculateBalance(
             BigDecimal finalAmount,
@@ -250,9 +238,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 7. GENERATE SAMPLE INVOICE
-    // ==========================================
 
     public String generateSampleInvoice() throws JRException {
 
@@ -286,9 +272,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 8. REPORT SUMMARY DATA
-    // ==========================================
 
     // Get Total Revenue
     public BigDecimal getTotalRevenue() throws SQLException {
@@ -309,9 +293,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 9. DAILY REVENUE REPORT
-    // ==========================================
 
     // Get Daily Revenue
     public BigDecimal getDailyRevenue(LocalDate date)
@@ -335,9 +317,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 10. RESERVATION REPORT
-    // ==========================================
 
     public List<Map<String, Object>> getReservationReport()
             throws SQLException {
@@ -346,9 +326,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 11. ROOM OCCUPANCY REPORT
-    // ==========================================
 
     // Get Room Occupancy Summary
     public Map<String, Object> getRoomOccupancySummary()
@@ -365,9 +343,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 12. PAYMENT REPORT
-    // ==========================================
 
     public List<Map<String, Object>> getPaymentReport()
             throws SQLException {
@@ -376,9 +352,7 @@ public class ReportService {
     }
 
 
-    // ==========================================
     // 13. INVENTORY REPORT
-    // ==========================================
 
     public List<Map<String, Object>> getInventoryReport()
             throws SQLException {

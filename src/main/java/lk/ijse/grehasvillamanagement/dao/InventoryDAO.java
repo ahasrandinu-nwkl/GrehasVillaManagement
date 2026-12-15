@@ -13,9 +13,7 @@ import lk.ijse.grehasvillamanagement.model.InventoryStock;
 
 public class InventoryDAO {
 
-    // =====================================
     // SAVE INVENTORY ITEM
-    // =====================================
 
     public boolean saveInventoryStock(InventoryStock stock)
             throws SQLException {
@@ -40,9 +38,7 @@ public class InventoryDAO {
         }
     }
 
-    // =====================================
     // GET ALL INVENTORY ITEMS
-    // =====================================
 
     public List<InventoryStock> getAllInventoryStock()
             throws SQLException {
@@ -76,9 +72,7 @@ public class InventoryDAO {
         return stockList;
     }
 
-    // =====================================
     // UPDATE INVENTORY ITEM
-    // =====================================
 
     public boolean updateInventoryStock(InventoryStock stock)
             throws SQLException {
@@ -108,9 +102,7 @@ public class InventoryDAO {
         }
     }
 
-    // =====================================
     // DELETE INVENTORY ITEM
-    // =====================================
 
     public boolean deleteInventoryStock(int stockId)
             throws SQLException {
@@ -129,9 +121,7 @@ public class InventoryDAO {
         }
     }
 
-    // =====================================
     // GET LOW STOCK COUNT
-    // =====================================
 
     public int getLowStockCount() throws SQLException {
 
@@ -153,9 +143,7 @@ public class InventoryDAO {
         return 0;
     }
 
-    // =====================================
     // STOCK IN / STOCK OUT
-    // =====================================
 
     public boolean adjustStock(int stockId,
                                BigDecimal amount,

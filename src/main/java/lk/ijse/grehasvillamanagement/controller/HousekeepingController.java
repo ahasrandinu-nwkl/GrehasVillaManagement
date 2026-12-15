@@ -78,9 +78,7 @@ public class HousekeepingController implements Initializable {
     private final ObservableList<HousekeepingTask> taskList =
             FXCollections.observableArrayList();
 
-    // =====================================
     // INITIALIZE
-    // =====================================
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -136,9 +134,7 @@ public class HousekeepingController implements Initializable {
         loadAllTasks();
     }
 
-    // =====================================
     // SAVE TASK
-    // =====================================
 
     @FXML
     void saveTask(ActionEvent event) {
@@ -178,9 +174,7 @@ public class HousekeepingController implements Initializable {
         }
     }
 
-    // =====================================
     // UPDATE TASK
-    // =====================================
 
     @FXML
     void updateTask(ActionEvent event) {
@@ -234,9 +228,7 @@ public class HousekeepingController implements Initializable {
         }
     }
 
-    // =====================================
     // DELETE TASK
-    // =====================================
 
     @FXML
     void deleteTask(ActionEvent event) {
@@ -298,9 +290,7 @@ public class HousekeepingController implements Initializable {
         });
     }
 
-    // =====================================
     // SEARCH TASK
-    // =====================================
 
     @FXML
     void searchTask(ActionEvent event) {
@@ -355,9 +345,7 @@ public class HousekeepingController implements Initializable {
         }
     }
 
-    // =====================================
     // LOAD ALL TASKS
-    // =====================================
 
     private void loadAllTasks() {
 
@@ -376,9 +364,7 @@ public class HousekeepingController implements Initializable {
         }
     }
 
-    // =====================================
     // CREATE TASK FROM FIELDS
-    // =====================================
 
     private HousekeepingTask createTaskFromFields() {
 
@@ -400,9 +386,7 @@ public class HousekeepingController implements Initializable {
         );
     }
 
-    // =====================================
     // LOAD TASK TO FIELDS
-    // =====================================
 
     private void loadTaskToFields(HousekeepingTask task) {
 
@@ -425,9 +409,7 @@ public class HousekeepingController implements Initializable {
         dpCompletedDate.setValue(task.getCompletedDate());
     }
 
-    // =====================================
     // VALIDATION
-    // =====================================
 
     private boolean validateFields() {
 
@@ -497,9 +479,7 @@ public class HousekeepingController implements Initializable {
         return true;
     }
 
-    // =====================================
     // CLEAR FIELDS
-    // =====================================
 
     @FXML
     void clearFields(ActionEvent event) {
@@ -518,9 +498,7 @@ public class HousekeepingController implements Initializable {
         tblHousekeeping.getSelectionModel().clearSelection();
     }
 
-    // =====================================
     // ALERT
-    // =====================================
 
     private void showAlert(Alert.AlertType type,
                            String title,

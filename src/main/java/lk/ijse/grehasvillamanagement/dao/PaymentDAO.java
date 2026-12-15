@@ -13,9 +13,8 @@ import lk.ijse.grehasvillamanagement.model.Payment;
 
 public class PaymentDAO {
 
-    // =====================================
+    
     // SAVE PAYMENT
-    // =====================================
 
     public boolean savePayment(Payment payment)
             throws SQLException {
@@ -51,9 +50,7 @@ public class PaymentDAO {
         }
     }
 
-    // =====================================
     // GET TOTAL PAID AMOUNT
-    // =====================================
 
     public BigDecimal getTotalPaidAmount(int billId)
             throws SQLException {
@@ -80,9 +77,7 @@ public class PaymentDAO {
         return BigDecimal.ZERO;
     }
 
-    // =====================================
     // GET PAYMENTS BY BILL ID
-    // =====================================
 
     public List<Payment> getPaymentsByBillId(int billId)
             throws SQLException {

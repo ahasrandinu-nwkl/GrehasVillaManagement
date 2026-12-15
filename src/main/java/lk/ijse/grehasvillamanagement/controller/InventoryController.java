@@ -76,9 +76,8 @@ public class InventoryController implements Initializable {
 
     private FilteredList<InventoryStock> filteredList;
 
-    // =====================================
+    
     // INITIALIZE
-    // =====================================
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -90,9 +89,7 @@ public class InventoryController implements Initializable {
         loadInventory();
     }
 
-    // =====================================
     // SET TABLE COLUMNS
-    // =====================================
 
     private void setCellValueFactories() {
 
@@ -115,9 +112,7 @@ public class InventoryController implements Initializable {
                 new PropertyValueFactory<>("reorderLevel"));
     }
 
-    // =====================================
     // LOAD INVENTORY
-    // =====================================
 
     @FXML
     private void loadInventory() {
@@ -143,9 +138,7 @@ public class InventoryController implements Initializable {
         }
     }
 
-    // =====================================
     // SEARCH INVENTORY
-    // =====================================
 
     private void setSearchFunction() {
 
@@ -179,9 +172,7 @@ public class InventoryController implements Initializable {
         );
     }
 
-    // =====================================
     // TABLE ROW SELECTION
-    // =====================================
 
     private void setTableSelectionListener() {
 
@@ -209,9 +200,7 @@ public class InventoryController implements Initializable {
                 });
     }
 
-    // =====================================
     // SAVE / UPDATE INVENTORY
-    // =====================================
 
     @FXML
     private void saveInventoryStock() {
@@ -263,9 +252,7 @@ public class InventoryController implements Initializable {
         }
     }
 
-    // =====================================
     // CREATE MODEL FROM INPUT FIELDS
-    // =====================================
 
     private InventoryStock createStockFromFields() {
 
@@ -288,9 +275,7 @@ public class InventoryController implements Initializable {
         );
     }
 
-    // =====================================
     // DELETE INVENTORY ITEM
-    // =====================================
 
     @FXML
     private void deleteInventoryStock() {
@@ -341,9 +326,8 @@ public class InventoryController implements Initializable {
         }
     }
 
-    // =====================================
     // STOCK IN
-    // =====================================
+    
 
     @FXML
     private void stockIn() {
@@ -351,9 +335,8 @@ public class InventoryController implements Initializable {
         adjustStock(true);
     }
 
-    // =====================================
     // STOCK OUT
-    // =====================================
+    
 
     @FXML
     private void stockOut() {
@@ -361,9 +344,7 @@ public class InventoryController implements Initializable {
         adjustStock(false);
     }
 
-    // =====================================
     // ADJUST STOCK
-    // =====================================
 
     private void adjustStock(boolean stockIn) {
 
@@ -433,10 +414,8 @@ public class InventoryController implements Initializable {
         }
     }
 
-    // =====================================
     // UPDATE LOW STOCK COUNT
-    // =====================================
-
+    
     private void updateLowStockCount() {
 
         try {
@@ -453,9 +432,8 @@ public class InventoryController implements Initializable {
         }
     }
 
-    // =====================================
+    
     // CLEAR FIELDS
-    // =====================================
 
     @FXML
     private void clearFields() {
@@ -470,9 +448,7 @@ public class InventoryController implements Initializable {
         tblInventory.getSelectionModel().clearSelection();
     }
 
-    // =====================================
     // ALERT METHODS
-    // =====================================
 
     private void showInformation(String message) {
 

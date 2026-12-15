@@ -73,9 +73,7 @@ public class BillingController implements Initializable {
     @FXML
     private ComboBox<String> cmbBillStatus;
 
-    // =====================================
     // BILL TABLE
-    // =====================================
 
     @FXML
     private TableView<Bill> tblBills;
@@ -98,9 +96,7 @@ public class BillingController implements Initializable {
     @FXML
     private TableColumn<Bill, String> colBillStatus;
 
-    // =====================================
     // PAYMENT FIELDS
-    // =====================================
 
     @FXML
     private TextField txtPaymentId;
@@ -120,9 +116,7 @@ public class BillingController implements Initializable {
     @FXML
     private DatePicker dpPaymentDate;
 
-    // =====================================
     // PAYMENT TABLE
-    // =====================================
 
     @FXML
     private TableView<Payment> tblPayments;
@@ -145,9 +139,7 @@ public class BillingController implements Initializable {
     @FXML
     private TableColumn<Payment, LocalDateTime> colPaymentDate;
 
-    // =====================================
     // SERVICES
-    // =====================================
 
     private final BillingService billingService =
             new BillingService();
@@ -155,9 +147,7 @@ public class BillingController implements Initializable {
     private final ReportService reportService =
             new ReportService();
 
-    // =====================================
     // INITIALIZE
-    // =====================================
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -204,9 +194,7 @@ public class BillingController implements Initializable {
         calculateFinalAmount();
     }
 
-    // =====================================
     // SET BILL TABLE COLUMNS
-    // =====================================
 
     private void setBillTableColumns() {
 
@@ -260,9 +248,7 @@ public class BillingController implements Initializable {
                 });
     }
 
-    // =====================================
     // SET PAYMENT TABLE COLUMNS
-    // =====================================
 
     private void setPaymentTableColumns() {
 
@@ -291,9 +277,7 @@ public class BillingController implements Initializable {
         );
     }
 
-    // =====================================
     // LOAD ALL BILLS
-    // =====================================
 
     private void loadAllBills() {
 
@@ -315,9 +299,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // LOAD PAYMENT HISTORY
-    // =====================================
 
     private void loadPaymentHistory(int billId) {
 
@@ -339,9 +321,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // SAVE BILL
-    // =====================================
 
     @FXML
     private void saveBill() {
@@ -391,9 +371,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // UPDATE BILL
-    // =====================================
 
     @FXML
     private void updateBill() {
@@ -466,9 +444,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // DELETE BILL
-    // =====================================
 
     @FXML
     private void deleteBill() {
@@ -533,9 +509,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // SEARCH BILL
-    // =====================================
 
     @FXML
     private void searchBill() {
@@ -594,9 +568,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // GET BILL DATA FROM TEXT FIELDS
-    // =====================================
 
     private Bill getBillFromFields() {
 
@@ -673,9 +645,7 @@ public class BillingController implements Initializable {
         return bill;
     }
 
-    // =====================================
     // GET AMOUNT
-    // =====================================
 
     private BigDecimal getAmount(TextField textField) {
 
@@ -688,9 +658,7 @@ public class BillingController implements Initializable {
         );
     }
 
-    // =====================================
     // CALCULATE FINAL AMOUNT
-    // =====================================
 
     private void calculateFinalAmount() {
 
@@ -719,9 +687,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // FILL TEXT FIELDS FROM TABLE
-    // =====================================
 
     private void fillBillFields(Bill bill) {
 
@@ -771,9 +737,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // CLEAR BILL FIELDS
-    // =====================================
 
     @FXML
     private void clearBillFields() {
@@ -803,9 +767,8 @@ public class BillingController implements Initializable {
         loadAllBills();
     }
 
-    // =====================================
+    
     // PRINT INVOICE PDF
-    // =====================================
 
     @FXML
     private void printInvoice() {
@@ -1091,9 +1054,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // SAFE TEXT VALUE
-    // =====================================
 
     private String safeText(Object value, String defaultValue) {
 
@@ -1110,10 +1071,9 @@ public class BillingController implements Initializable {
         return text;
     }
 
-    // =====================================
     // SAVE PAYMENT
-    // =====================================
 
+    
     @FXML
     private void savePayment() {
 
@@ -1264,9 +1224,7 @@ public class BillingController implements Initializable {
         }
     }
 
-    // =====================================
     // CLEAR PAYMENT FIELDS
-    // =====================================
 
     @FXML
     private void clearPaymentFields() {
@@ -1288,9 +1246,7 @@ public class BillingController implements Initializable {
         tblPayments.getItems().clear();
     }
 
-    // =====================================
     // ALERT MESSAGE
-    // =====================================
 
     private void showAlert(
             Alert.AlertType type,
