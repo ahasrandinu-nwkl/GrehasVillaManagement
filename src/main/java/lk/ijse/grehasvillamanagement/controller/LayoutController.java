@@ -2,6 +2,7 @@ package lk.ijse.grehasvillamanagement.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 import javafx.event.ActionEvent;
@@ -9,8 +10,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
 public class LayoutController implements Initializable {
 
@@ -102,6 +107,44 @@ public class LayoutController implements Initializable {
     void clickadminbtn(ActionEvent event) throws IOException {
         showMenu.setText("Admin");
         loadPage("Admin");
+    }
+
+    // Logout Button
+    @FXML
+    void clicklogoutbtn(ActionEvent event) throws IOException {
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alert.setTitle("Logout Confirmation");
+        alert.setHeaderText("Are you sure you want to logout?");
+        alert.setContentText("Do you want to return to the Login Screen?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+
+            // Load Login Screen
+            Parent loginRoot = FXMLLoader.load(
+                    getClass().getResource("/views/Login.fxml")
+            );
+
+            // Get Current Window
+            Stage stage = (Stage) mainAnchorPane.getScene().getWindow();
+
+            // Get Current Scene
+            Scene currentScene = stage.getScene();
+
+            // Change to Login Screen
+            Scene loginScene = new Scene(
+                    loginRoot,
+                    currentScene.getWidth(),
+                    currentScene.getHeight()
+            );
+
+            stage.setScene(loginScene);
+            stage.setTitle("Grehas Villa Management System - Login");
+            stage.centerOnScreen();
+        }
     }
 
     // Load Dashboard Automatically

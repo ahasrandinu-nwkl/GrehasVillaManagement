@@ -1,148 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="650.0" prefWidth="1000.0" stylesheets="@cssFile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.grehasvillamanagement.controller.ReservationController">
+<AnchorPane
+    prefHeight="700.0"
+    prefWidth="1100.0"
+    stylesheets="@cssFile.css"
+    xmlns="http://javafx.com/javafx/26"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="lk.ijse.grehasvillamanagement.controller.ReservationController">
 
     <children>
 
-        <VBox spacing="15" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+        <VBox
+            spacing="14"
+            AnchorPane.topAnchor="15"
+            AnchorPane.bottomAnchor="15"
+            AnchorPane.leftAnchor="18"
+            AnchorPane.rightAnchor="18">
 
             <!-- PAGE TITLE -->
 
-            <Label styleClass="page-title" text="Reservation Management" />
+            <Label
+                text="Reservation Management"
+                styleClass="page-title"/>
 
 
-            <!-- RESERVATION FORM -->
+            <!-- RESERVATION FORM CARD -->
 
-            <VBox spacing="12" styleClass="card">
+            <VBox
+                spacing="13"
+                styleClass="card">
 
-                <Label styleClass="section-title" text="Reservation Details" />
+                <padding>
+                    <Insets top="18" right="20"
+                            bottom="18" left="20"/>
+                </padding>
+
+                <Label
+                    text="Reservation Details"
+                    styleClass="section-title"/>
 
 
-                <GridPane hgap="15" vgap="15">
+                <!-- CUSTOMER SEARCH SECTION -->
 
-                    <!-- CUSTOMER -->
+                <VBox spacing="7">
 
-                    <Label styleClass="field-label" text="Customer:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label
+                        text="Customer Search"
+                        styleClass="field-label"/>
 
-                    <ChoiceBox fx:id="cmbCustomer" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <TextField
+                        fx:id="txtCustomerSearch"
+                        promptText="Search by customer name or phone number..."
+                        prefHeight="42"
+                        maxWidth="Infinity"
+                        styleClass="input-field"/>
+
+                    <Label
+                        fx:id="lblCustomerSelection"
+                        text="No customer selected"
+                        styleClass="field-label"/>
+
+                    <!-- CUSTOMER SEARCH RESULTS -->
+
+                    <ListView
+                        fx:id="lstCustomerResults"
+                        prefHeight="180"
+                        minHeight="180"
+                        maxHeight="180"
+                        maxWidth="Infinity"
+                        visible="false"
+                        managed="false"/>
+
+                </VBox>
+
+
+                <Separator/>
+
+
+                <!-- ROOM AND BOOKING DETAILS -->
+
+                <Label
+                    text="Room &amp; Booking Details"
+                    styleClass="section-title"/>
+
+                <GridPane
+                    hgap="20"
+                    vgap="12">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints
+                            percentWidth="15"/>
+
+                        <ColumnConstraints
+                            percentWidth="35"/>
+
+                        <ColumnConstraints
+                            percentWidth="15"/>
+
+                        <ColumnConstraints
+                            percentWidth="35"/>
+
+                    </columnConstraints>
 
 
                     <!-- ROOM -->
 
-                    <Label styleClass="field-label" text="Room Number:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label
+                        text="Room Number:"
+                        styleClass="field-label"
+                        GridPane.rowIndex="0"
+                        GridPane.columnIndex="0"/>
 
-                    <ChoiceBox fx:id="cmbRoom" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-
-
-                    <!-- CHECK-IN -->
-
-                    <Label styleClass="field-label" text="Check-in Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-
-                    <DatePicker fx:id="dpCheckIn" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-
-                    <!-- CHECK-OUT -->
-
-                    <Label styleClass="field-label" text="Check-out Date:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-
-                    <DatePicker fx:id="dpCheckOut" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-
-
-                    <!-- ROOM RATE -->
-
-                    <Label styleClass="field-label" text="Room Rate:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-
-                    <TextField fx:id="txtRoomRate" editable="false" prefWidth="220.0" promptText="Room rate" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <ChoiceBox
+                        fx:id="cmbRoom"
+                        maxWidth="Infinity"
+                        prefHeight="38"
+                        GridPane.rowIndex="0"
+                        GridPane.columnIndex="1"/>
 
 
                     <!-- STATUS -->
 
-                    <Label styleClass="field-label" text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <Label
+                        text="Status:"
+                        styleClass="field-label"
+                        GridPane.rowIndex="0"
+                        GridPane.columnIndex="2"/>
 
-                    <ChoiceBox fx:id="cmbStatus" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-               <columnConstraints>
-                  <ColumnConstraints />
-                  <ColumnConstraints />
-                  <ColumnConstraints />
-                  <ColumnConstraints />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints />
-                  <RowConstraints />
-                  <RowConstraints />
-               </rowConstraints>
+                    <ChoiceBox
+                        fx:id="cmbStatus"
+                        maxWidth="Infinity"
+                        prefHeight="38"
+                        GridPane.rowIndex="0"
+                        GridPane.columnIndex="3"/>
+
+
+                    <!-- CHECK IN -->
+
+                    <Label
+                        text="Check-in Date:"
+                        styleClass="field-label"
+                        GridPane.rowIndex="1"
+                        GridPane.columnIndex="0"/>
+
+                    <DatePicker
+                        fx:id="dpCheckIn"
+                        maxWidth="Infinity"
+                        prefHeight="38"
+                        GridPane.rowIndex="1"
+                        GridPane.columnIndex="1"/>
+
+
+                    <!-- CHECK OUT -->
+
+                    <Label
+                        text="Check-out Date:"
+                        styleClass="field-label"
+                        GridPane.rowIndex="1"
+                        GridPane.columnIndex="2"/>
+
+                    <DatePicker
+                        fx:id="dpCheckOut"
+                        maxWidth="Infinity"
+                        prefHeight="38"
+                        GridPane.rowIndex="1"
+                        GridPane.columnIndex="3"/>
+
+
+                    <!-- ROOM RATE -->
+
+                    <Label
+                        text="Room Rate:"
+                        styleClass="field-label"
+                        GridPane.rowIndex="2"
+                        GridPane.columnIndex="0"/>
+
+                    <TextField
+                        fx:id="txtRoomRate"
+                        editable="false"
+                        promptText="Room rate"
+                        maxWidth="Infinity"
+                        prefHeight="38"
+                        styleClass="input-field"
+                        GridPane.rowIndex="2"
+                        GridPane.columnIndex="1"/>
 
                 </GridPane>
 
 
                 <!-- ACTION BUTTONS -->
 
-                <HBox alignment="CENTER_RIGHT" spacing="10">
+                <HBox
+                    alignment="CENTER_RIGHT"
+                    spacing="10">
 
-                    <Button onAction="#btnSaveOnAction" styleClass="success-button" text="Save Reservation" />
+                    <Button
+                        text="Save Reservation"
+                        onAction="#btnSaveOnAction"
+                        styleClass="success-button"
+                        prefHeight="40"/>
 
-                    <Button onAction="#btnUpdateOnAction" styleClass="primary-button" text="Update" />
+                    <Button
+                        text="Update"
+                        onAction="#btnUpdateOnAction"
+                        styleClass="primary-button"
+                        prefHeight="40"/>
 
-                    <Button onAction="#btnDeleteOnAction" styleClass="danger-button" text="Cancel Reservation" />
+                    <Button
+                        text="Cancel Reservation"
+                        onAction="#btnDeleteOnAction"
+                        styleClass="danger-button"
+                        prefHeight="40"/>
 
-                    <Button onAction="#btnClearOnAction" styleClass="secondary-button" text="Clear" />
+                    <Button
+                        text="Clear"
+                        onAction="#btnClearOnAction"
+                        styleClass="secondary-button"
+                        prefHeight="40"/>
 
                 </HBox>
 
             </VBox>
 
 
-            <!-- RESERVATION TABLE -->
+            <!-- RESERVATION TABLE CARD -->
 
-            <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+            <VBox
+                spacing="12"
+                styleClass="card"
+                VBox.vgrow="ALWAYS">
 
-                <Label styleClass="section-title" text="Reservation List" />
+                <padding>
+                    <Insets top="15" right="18"
+                            bottom="15" left="18"/>
+                </padding>
+
+                <Label
+                    text="Reservation List"
+                    styleClass="section-title"/>
 
 
-                <!-- SEARCH -->
+                <!-- SEARCH BAR -->
 
-                <HBox alignment="CENTER_LEFT" spacing="10">
-
-                    <Label styleClass="field-label" text="Search:" />
-
-                    <TextField fx:id="txtSearch" promptText="ID, customer, room, status or date..." styleClass="input-field" HBox.hgrow="ALWAYS" />
-
-                </HBox>
+                <TextField
+                    fx:id="txtSearch"
+                    promptText="Search by ID, customer, room, status or date..."
+                    prefHeight="40"
+                    maxWidth="Infinity"
+                    styleClass="input-field"/>
 
 
                 <!-- TABLE -->
 
-                <TableView fx:id="tblReservations" VBox.vgrow="ALWAYS">
+                <TableView
+                    fx:id="tblReservations"
+                    VBox.vgrow="ALWAYS">
 
                     <columns>
 
-                        <TableColumn fx:id="colReservationId" prefWidth="60.0" text="ID" />
+                        <TableColumn
+                            fx:id="colReservationId"
+                            text="ID"
+                            prefWidth="55"/>
 
-                        <TableColumn fx:id="colCustomerName" prefWidth="150.0" text="Customer Name" />
+                        <TableColumn
+                            fx:id="colCustomerName"
+                            text="Customer Name"
+                            prefWidth="160"/>
 
-                        <TableColumn fx:id="colRoomNumber" prefWidth="110.0" text="Room Number" />
+                        <TableColumn
+                            fx:id="colRoomNumber"
+                            text="Room"
+                            prefWidth="90"/>
 
-                        <TableColumn fx:id="colCheckIn" prefWidth="120.0" text="Check-in" />
+                        <TableColumn
+                            fx:id="colCheckIn"
+                            text="Check-in"
+                            prefWidth="120"/>
 
-                        <TableColumn fx:id="colCheckOut" prefWidth="172.800048828125" text="Check-out" />
+                        <TableColumn
+                            fx:id="colCheckOut"
+                            text="Check-out"
+                            prefWidth="120"/>
 
-                        <TableColumn fx:id="colRoomRate" prefWidth="142.39990234375" text="Room Rate" />
+                        <TableColumn
+                            fx:id="colRoomRate"
+                            text="Room Rate"
+                            prefWidth="120"/>
 
-                        <TableColumn fx:id="colStatus" prefWidth="180.0" text="Status" />
+                        <TableColumn
+                            fx:id="colStatus"
+                            text="Status"
+                            prefWidth="110"/>
 
                     </columns>
 

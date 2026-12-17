@@ -60,6 +60,7 @@
     <left>
         <VBox prefHeight="524.0"
               prefWidth="186.0"
+              spacing="2.0"
               style="-fx-background-color: #1E3A5F;"
               BorderPane.alignment="CENTER">
 
@@ -152,6 +153,17 @@
                         prefWidth="182.0"
                         styleClass="nav-button"
                         text="Admin"/>
+
+                <!-- Logout -->
+                <Button onAction="#clicklogoutbtn"
+                        prefHeight="35.0"
+                        prefWidth="182.0"
+                        style="-fx-background-color: #B43D32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 5;
+                               -fx-cursor: hand;"
+                        text="Logout"/>
 
             </children>
         </VBox>

@@ -2,6 +2,7 @@ package lk.ijse.grehasvillamanagement.controller;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -29,7 +30,10 @@ public class ReservationController implements Initializable {
 
     // FXML COMPONENTS
 
-    @FXML private ChoiceBox<String> cmbCustomer;
+    @FXML private TextField txtCustomerSearch;
+    @FXML private ListView<Customer> lstCustomerResults;
+    @FXML private Label lblCustomerSelection;
+
     @FXML private ChoiceBox<String> cmbRoom;
 
     @FXML private DatePicker dpCheckIn;
@@ -67,19 +71,27 @@ public class ReservationController implements Initializable {
 
 
     // DATA
-    
 
-    private List<Customer> customerList;
+    private List<Customer> customerList = new ArrayList<>();
+
     private List<Room> roomList;
 
     private ObservableList<Reservation> reservationData;
+
+    private ObservableList<Customer> customerSearchResults =
+            FXCollections.observableArrayList();
 
     private FilteredList<Reservation> filteredReservations;
 
     private Reservation selectedReservation;
 
+    private Customer selectedCustomer;
+
     // Prevent rate recalculation while loading selected reservation
     private boolean loadingReservation = false;
+
+    // Prevent search listener while selecting a customer
+    private boolean selectingCustomer = false;
 
 
     // INITIALIZE
@@ -94,6 +106,8 @@ public class ReservationController implements Initializable {
         txtRoomRate.setEditable(false);
 
         loadCustomers();
+
+        setupCustomerSearch();
 
         loadRooms();
 
@@ -165,21 +179,186 @@ public class ReservationController implements Initializable {
 
             customerList = customerService.getAllCustomers();
 
-            ObservableList<String> names =
-                    FXCollections.observableArrayList();
-
-            for (Customer customer : customerList) {
-
-                names.add(customer.getFullName());
+            if (customerList == null) {
+                customerList = new ArrayList<>();
             }
 
-            cmbCustomer.setItems(names);
-
         } catch (Exception e) {
+
+            customerList = new ArrayList<>();
 
             showError(
                     "Unable to load customers: " + e.getMessage()
             );
+        }
+    }
+
+
+    // CUSTOMER SEARCH SETUP
+
+    private void setupCustomerSearch() {
+
+        lstCustomerResults.setItems(customerSearchResults);
+
+        // Display customer name and phone number
+
+        lstCustomerResults.setCellFactory(list ->
+                new ListCell<Customer>() {
+
+            @Override
+            protected void updateItem(Customer customer, boolean empty) {
+
+                super.updateItem(customer, empty);
+
+                if (empty || customer == null) {
+
+                    setText(null);
+
+                } else {
+
+                    setText(
+                            customer.getFullName()
+                            + "  |  "
+                            + customer.getContactNo()
+                    );
+                }
+            }
+        });
+
+
+        // Search by customer name or phone number
+
+        txtCustomerSearch.textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+                    if (selectingCustomer) {
+                        return;
+                    }
+
+                    selectedCustomer = null;
+
+                    lblCustomerSelection.setText(
+                            "No customer selected"
+                    );
+
+                    lstCustomerResults.getSelectionModel()
+                            .clearSelection();
+
+                    customerSearchResults.clear();
+
+                    String keyword = newValue == null
+                            ? ""
+                            : newValue.toLowerCase(Locale.ROOT).trim();
+
+                    if (keyword.isEmpty()) {
+
+                        hideCustomerResults();
+                        return;
+                    }
+
+                    for (Customer customer : customerList) {
+
+                        boolean nameMatch =
+                                customer.getFullName() != null &&
+                                customer.getFullName()
+                                        .toLowerCase(Locale.ROOT)
+                                        .contains(keyword);
+
+                        boolean phoneMatch =
+                                customer.getContactNo() != null &&
+                                customer.getContactNo()
+                                        .toLowerCase(Locale.ROOT)
+                                        .contains(keyword);
+
+                        if (nameMatch || phoneMatch) {
+
+                            customerSearchResults.add(customer);
+                        }
+                    }
+
+                    if (customerSearchResults.isEmpty()) {
+
+                        lblCustomerSelection.setText(
+                                "No matching customers found"
+                        );
+
+                        hideCustomerResults();
+
+                    } else {
+
+                        lblCustomerSelection.setText(
+                                "Select a customer from the results"
+                        );
+
+                        showCustomerResults();
+                    }
+                }
+        );
+
+
+        // Select customer from search results
+
+        lstCustomerResults.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observable, oldValue, newValue) -> {
+
+                    if (newValue != null) {
+
+                        selectCustomer(newValue);
+                    }
+                });
+    }
+
+
+    // SHOW CUSTOMER SEARCH RESULTS
+
+    private void showCustomerResults() {
+
+        lstCustomerResults.setVisible(
+                !customerSearchResults.isEmpty()
+        );
+
+        lstCustomerResults.setManaged(
+                !customerSearchResults.isEmpty()
+        );
+    }
+
+
+    // HIDE CUSTOMER SEARCH RESULTS
+
+    private void hideCustomerResults() {
+
+        lstCustomerResults.setVisible(false);
+
+        lstCustomerResults.setManaged(false);
+    }
+
+
+    // SELECT CUSTOMER
+
+    private void selectCustomer(Customer customer) {
+
+        selectedCustomer = customer;
+
+        selectingCustomer = true;
+
+        try {
+
+            txtCustomerSearch.setText(
+                    customer.getFullName()
+                    + " - "
+                    + customer.getContactNo()
+            );
+
+            lblCustomerSelection.setText(
+                    "Selected: " + customer.getFullName()
+            );
+
+            hideCustomerResults();
+
+        } finally {
+
+            selectingCustomer = false;
         }
     }
 
@@ -225,7 +404,6 @@ public class ReservationController implements Initializable {
 
     private void setRoomRate() {
 
-        // Do not change saved rate while filling form
         if (loadingReservation) {
             return;
         }
@@ -293,7 +471,6 @@ public class ReservationController implements Initializable {
 
             tblReservations.setItems(filteredReservations);
 
-            // Apply existing search text after refreshing
             applySearch(txtSearch.getText());
 
         } catch (Exception e) {
@@ -336,7 +513,6 @@ public class ReservationController implements Initializable {
                 return true;
             }
 
-            // Reservation ID
             if (String.valueOf(
                     reservation.getReservationId()
             ).contains(keyword)) {
@@ -344,35 +520,30 @@ public class ReservationController implements Initializable {
                 return true;
             }
 
-            // Customer Name
             if (containsText(
                     reservation.getCustomerName(), keyword)) {
 
                 return true;
             }
 
-            // Room Number
             if (containsText(
                     reservation.getRoomNumber(), keyword)) {
 
                 return true;
             }
 
-            // Status
             if (containsText(
                     reservation.getStatus(), keyword)) {
 
                 return true;
             }
 
-            // Check-in Date
             if (containsText(
                     reservation.getCheckInDate(), keyword)) {
 
                 return true;
             }
 
-            // Check-out Date
             return containsText(
                     reservation.getCheckOutDate(), keyword);
         });
@@ -380,7 +551,6 @@ public class ReservationController implements Initializable {
 
 
     // TEXT SEARCH HELPER
-    
 
     private boolean containsText(
             String value,
@@ -424,20 +594,36 @@ public class ReservationController implements Initializable {
         try {
 
             // Select customer
-            cmbCustomer.getSelectionModel().clearSelection();
 
-            for (int i = 0; i < customerList.size(); i++) {
+            Customer customer = null;
 
-                if (customerList.get(i).getCustomerId()
-                        == reservation.getCustomerId()) {
+            for (Customer c : customerList) {
 
-                    cmbCustomer.getSelectionModel().select(i);
+                if (c.getCustomerId() == reservation.getCustomerId()) {
+
+                    customer = c;
                     break;
                 }
             }
 
+            if (customer != null) {
+
+                selectCustomer(customer);
+
+            } else {
+
+                selectedCustomer = null;
+
+                txtCustomerSearch.clear();
+
+                lblCustomerSelection.setText(
+                        "Customer not found"
+                );
+            }
+
 
             // Select room
+
             cmbRoom.getSelectionModel().clearSelection();
 
             for (int i = 0; i < roomList.size(); i++) {
@@ -452,18 +638,21 @@ public class ReservationController implements Initializable {
 
 
             // Set check-in date
+
             dpCheckIn.setValue(
                     LocalDate.parse(reservation.getCheckInDate())
             );
 
 
             // Set check-out date
+
             dpCheckOut.setValue(
                     LocalDate.parse(reservation.getCheckOutDate())
             );
 
 
             // Preserve original saved room rate
+
             txtRoomRate.setText(
                     String.format(
                             Locale.US,
@@ -474,6 +663,7 @@ public class ReservationController implements Initializable {
 
 
             // Set reservation status
+
             cmbStatus.setValue(reservation.getStatus());
 
         } catch (Exception e) {
@@ -495,15 +685,19 @@ public class ReservationController implements Initializable {
     private boolean validateFields() {
 
         // Customer validation
-        if (cmbCustomer.getSelectionModel()
-                .getSelectedIndex() == -1) {
 
-            showWarning("Please select a customer.");
+        if (selectedCustomer == null) {
+
+            showWarning(
+                    "Please search and select a customer."
+            );
+
             return false;
         }
 
 
         // Room validation
+
         if (cmbRoom.getSelectionModel()
                 .getSelectedIndex() == -1) {
 
@@ -513,6 +707,7 @@ public class ReservationController implements Initializable {
 
 
         // Date validation
+
         if (dpCheckIn.getValue() == null ||
                 dpCheckOut.getValue() == null) {
 
@@ -525,6 +720,7 @@ public class ReservationController implements Initializable {
 
 
         // Checkout must be after check-in
+
         if (!dpCheckOut.getValue().isAfter(dpCheckIn.getValue())) {
 
             showWarning(
@@ -536,6 +732,7 @@ public class ReservationController implements Initializable {
 
 
         // Room rate validation
+
         if (txtRoomRate.getText() == null ||
                 txtRoomRate.getText().trim().isEmpty()) {
 
@@ -545,6 +742,7 @@ public class ReservationController implements Initializable {
 
 
         // Validate room rate number
+
         try {
 
             double rate = Double.parseDouble(
@@ -568,6 +766,7 @@ public class ReservationController implements Initializable {
 
 
         // Status validation
+
         if (cmbStatus.getValue() == null) {
 
             showWarning("Please select reservation status.");
@@ -589,9 +788,7 @@ public class ReservationController implements Initializable {
 
         try {
 
-            Customer customer = customerList.get(
-                    cmbCustomer.getSelectionModel().getSelectedIndex()
-            );
+            Customer customer = selectedCustomer;
 
             Room room = roomList.get(
                     cmbRoom.getSelectionModel().getSelectedIndex()
@@ -605,6 +802,7 @@ public class ReservationController implements Initializable {
 
 
             // Check room availability only for active bookings
+
             if (!"CANCELLED".equalsIgnoreCase(status)) {
 
                 boolean available =
@@ -627,6 +825,7 @@ public class ReservationController implements Initializable {
 
 
             // Create Reservation object
+
             Reservation reservation = new Reservation();
 
             reservation.setCustomerId(customer.getCustomerId());
@@ -645,6 +844,7 @@ public class ReservationController implements Initializable {
 
 
             // Save to database
+
             boolean saved =
                     reservationService.saveReservation(reservation);
 
@@ -683,6 +883,7 @@ public class ReservationController implements Initializable {
 
 
         // Prevent editing cancelled reservation
+
         if ("CANCELLED".equalsIgnoreCase(
                 selectedReservation.getStatus())) {
 
@@ -700,9 +901,7 @@ public class ReservationController implements Initializable {
 
         try {
 
-            Customer customer = customerList.get(
-                    cmbCustomer.getSelectionModel().getSelectedIndex()
-            );
+            Customer customer = selectedCustomer;
 
             Room room = roomList.get(
                     cmbRoom.getSelectionModel().getSelectedIndex()
@@ -716,6 +915,7 @@ public class ReservationController implements Initializable {
 
 
             // Check availability for update
+
             if (!"CANCELLED".equalsIgnoreCase(status)) {
 
                 boolean available =
@@ -738,7 +938,8 @@ public class ReservationController implements Initializable {
             }
 
 
-            // Create a new object instead of modifying table object
+            // Create updated Reservation object
+
             Reservation updatedReservation = new Reservation();
 
             updatedReservation.setReservationId(
@@ -765,6 +966,7 @@ public class ReservationController implements Initializable {
 
 
             // Update database
+
             boolean updated =
                     reservationService.updateReservation(
                             updatedReservation
@@ -813,6 +1015,7 @@ public class ReservationController implements Initializable {
 
 
         // Confirmation dialog
+
         Alert confirmation =
                 new Alert(Alert.AlertType.CONFIRMATION);
 
@@ -887,9 +1090,19 @@ public class ReservationController implements Initializable {
 
             selectedReservation = null;
 
+            selectedCustomer = null;
+
             tblReservations.getSelectionModel().clearSelection();
 
-            cmbCustomer.getSelectionModel().clearSelection();
+            txtCustomerSearch.clear();
+
+            customerSearchResults.clear();
+
+            hideCustomerResults();
+
+            lblCustomerSelection.setText(
+                    "No customer selected"
+            );
 
             cmbRoom.getSelectionModel().clearSelection();
 
@@ -908,6 +1121,7 @@ public class ReservationController implements Initializable {
 
 
         // Clear search and show all reservations
+
         txtSearch.clear();
 
         if (filteredReservations != null) {
